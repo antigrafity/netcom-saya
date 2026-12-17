@@ -26,7 +26,7 @@ Upload the contents of `dist/` to any static host (Netlify, Vercel, GitHub Pages
 
 Brand colours come from the logo: navy `#162E54`, red `#BA1A1A`, bright red `#E81C1C` (on dark).
 Photos: Unsplash License or CC0 (free for commercial use), chosen to match the solutions; list in `assets/img/photos/CREDITS.md`. Photos per solution are set in `SOLUTION_PHOTOS` in `build.py` as [main, gallery, gallery]. All photos are people-free.
-Font: Plus Jakarta Sans (SIL Open Font License), self-hosted in `assets/fonts/`.
+Fonts: Sora for headings and Inter for text (both SIL Open Font License), self-hosted in `assets/fonts/`.
 
 ## Before launch
 

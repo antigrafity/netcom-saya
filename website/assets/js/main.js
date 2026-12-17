@@ -198,4 +198,81 @@
         .finally(function () { btn.disabled = false; btn.textContent = label; });
     });
   }
+
+  /* All descriptions are justified in CSS. To keep word gaps small, each paragraph is
+     measured in a hidden left-aligned copy at its full width and at slightly narrower widths
+     (down to MIN_WIDTH_RATIO); the width with the smallest worst-case gap is applied. */
+  var MIN_WIDTH_RATIO = 0.97;
+  var JUSTIFY_SELECTOR = "main p, .site-footer p";
+  function wrapWords(node) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+      if (child.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        child.nodeValue.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          var span = document.createElement("span");
+          span.className = "jw";
+          span.textContent = part;
+          frag.appendChild(span);
+        });
+        child.parentNode.replaceChild(frag, child);
+      } else if (child.nodeType === 1 && !/^(svg|img|br)$/i.test(child.nodeName)) {
+        wrapWords(child);
+      }
+    });
+  }
+  /* Largest extra space per word gap (px) when `el` is justified at `width`; -1 if one line. */
+  function worstGap(el, width) {
+    var clone = el.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.classList.remove("reveal");
+    clone.setAttribute("aria-hidden", "true");
+    clone.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;text-align:left;margin:0;max-width:none;box-sizing:content-box;padding-left:0;padding-right:0;width:" + width + "px";
+    el.parentNode.insertBefore(clone, el.nextSibling);
+    wrapWords(clone);
+    var originLeft = clone.getBoundingClientRect().left;
+    var lines = [];
+    Array.prototype.forEach.call(clone.querySelectorAll(".jw"), function (w) {
+      var r = w.getBoundingClientRect();
+      var last = lines[lines.length - 1];
+      if (!last || Math.abs(r.top - last.top) > r.height / 2) lines.push({ top: r.top, right: r.right, words: 1 });
+      else { last.right = r.right; last.words += 1; }
+    });
+    clone.parentNode.removeChild(clone);
+    if (lines.length < 2) return -1;
+    var worst = 0;
+    for (var i = 0; i < lines.length - 1; i++) {
+      var gaps = Math.max(1, lines[i].words - 1);
+      worst = Math.max(worst, (width - (lines[i].right - originLeft)) / gaps);
+    }
+    return worst;
+  }
+  function tighten(el) {
+    el.style.maxWidth = "";
+    var cs = getComputedStyle(el);
+    if (!/^(block|list-item)$/.test(cs.display) || el.querySelector("p, ul, ol, div, svg, img")) return;
+    var pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+    var full = el.clientWidth - pad;
+    if (full <= 0) return;
+    var best = worstGap(el, full), bestW = full;
+    if (best <= 0) return;
+    for (var w = full - Math.max(4, full * 0.01); w >= full * MIN_WIDTH_RATIO; w -= Math.max(4, full * 0.01)) {
+      var g = worstGap(el, Math.floor(w));
+      if (g >= 0 && g < best - 0.5) { best = g; bestW = Math.floor(w); }
+    }
+    if (bestW < full) el.style.maxWidth = (bestW + pad) + "px";
+  }
+  function applyJustify() {
+    document.querySelectorAll(JUSTIFY_SELECTOR).forEach(function (el) {
+      if (el.closest(".btn, .float-card, .eyebrow, .hs-title") || el.classList.contains("eyebrow")) return;
+      tighten(el);
+    });
+  }
+  var justifyTimer;
+  function scheduleJustify() { clearTimeout(justifyTimer); justifyTimer = setTimeout(applyJustify, 150); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(applyJustify); else window.addEventListener("load", applyJustify);
+  window.addEventListener("resize", scheduleJustify);
+  document.addEventListener("toggle", scheduleJustify, true);
+  document.addEventListener("click", function (e) { if (e.target.closest("[role=tab], .ex-tab, button")) scheduleJustify(); });
 })();

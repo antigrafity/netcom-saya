@@ -160,7 +160,7 @@ NAV = [
 PROCESS = [
     ("Discover", "Agree on goals",
      "We learn about your operations, your challenges and what success looks like for you. Together, we agree on clear, measurable goals."),
-    ("Pilot", "Usually 4–8 weeks",
+    ("Pilot", "Proof of concept",
      "We run a focused proof of concept at one site, one process or one area, so you can see real results before committing further."),
     ("Implement", "Full rollout",
      "Once the pilot proves its value, we roll out the full solution with careful planning to minimize disruption to your daily operations."),
@@ -204,7 +204,7 @@ def build_nav(active, root):
   <ul class="mega-list">{links}</ul>
   <div class="mega-aside">
     <p class="mega-kicker">Not sure where to start?</p>
-    <p>Most projects begin with a focused 4–8 week pilot. Tell us your challenge and we will suggest the right first step.</p>
+    <p>Most projects begin with a short, focused pilot. Tell us your challenge and we will suggest the right first step.</p>
     <a class="btn btn--primary btn--sm" href="{root}contact.html?solution=not-sure">Talk to our team {icon("arrow")}</a>
     <a class="mega-all" href="{root}solutions.html">View all solutions {icon("arrow")}</a>
   </div>
@@ -225,24 +225,31 @@ def hero_visual(root):
   {m}
   <div class="float-card float-card--top" aria-hidden="true">
     <span class="fc-icon">{icon("thermometer")}</span>
-    <span><small>Server room</small><strong>23.4 °C · within range</strong></span>
+    <span><small>Server room</small><strong>Temperature within range</strong></span>
   </div>
   <div class="float-card float-card--mid" aria-hidden="true">
     <span class="fc-icon">{icon("calendar")}</span>
-    <span><small>Typical start</small><strong>4–8 week pilot</strong></span>
+    <span><small>Typical start</small><strong>Short, focused pilot</strong></span>
   </div>
   <div class="float-card float-card--bottom" aria-hidden="true">
     <span class="fc-icon fc-icon--red">{icon("wrench")}</span>
-    <span><small>Chiller 2 · vibration rising</small><strong>Maintenance suggested</strong></span>
+    <span><small>Chiller · vibration rising</small><strong>Maintenance suggested</strong></span>
   </div>
 </div>'''
 
 
 def hero_solutions(root):
-    items = "".join(f'<li><a href="{root}solutions/{s["slug"]}.html"><span class="hs-icon">{icon(s["icon"])}</span>'
-                    f'<span>{esc(s["title"])}</span></a></li>' for s in SOLUTIONS)
+    items = "".join(
+        f'<li><a class="hs-card" href="{root}solutions/{s["slug"]}.html">'
+        f'<span class="hs-top"><span class="hs-icon">{icon(s["icon"])}</span><span class="hs-num">{i:02d}</span></span>'
+        f'<h3>{esc(s["title"])}</h3><p>{esc(s["short"])}</p>'
+        f'<span class="hs-more">Learn more {icon("arrow")}</span></a></li>'
+        for i, s in enumerate(SOLUTIONS, 1))
     return f'''<div class="hero-solutions">
-  <p class="hs-label"><strong>{len(SOLUTIONS)}</strong> solution areas, one partner</p>
+  <div class="hs-head">
+    <p class="hs-title"><span class="hs-count">{len(SOLUTIONS)}</span><span>Solution Areas, One Partner<small>From AI and IoT to data centers, workplaces and training.</small></span></p>
+    <a class="text-link text-link--light" href="{root}solutions.html">View all solutions {icon("arrow")}</a>
+  </div>
   <ul class="hs-list">{items}</ul>
 </div>'''
 def photo_strip(root):
@@ -415,6 +422,30 @@ def render(text, root):
     return text.replace("{{COMPANY}}", COMPANY).replace("{{ROOT}}", root).replace("{{YEAR}}", YEAR)
 
 
+# Headings use title case: capitalize every word except articles, conjunctions and short prepositions.
+MINOR_WORDS = {"a", "an", "the", "and", "but", "or", "nor", "for", "so", "yet", "as", "at", "by",
+               "in", "of", "on", "to", "up", "via", "vs.", "per", "with"}
+def title_case_headings(html_text):
+    def fix(m):
+        parts = re.split(r"(<[^>]+>)", m.group(2))
+        # Positions of every word across text parts, so first/last word rules span inline tags.
+        words = [(pi, wi) for pi, p in enumerate(parts) if not p.startswith("<")
+                 for wi, w in enumerate(p.split(" ")) if w]
+        split = {pi: p.split(" ") for pi, p in enumerate(parts) if not p.startswith("<")}
+        start = True
+        for n, (pi, wi) in enumerate(words):
+            w = split[pi][wi]
+            if w.lower() in MINOR_WORDS and not start and n != len(words) - 1:
+                w = w.lower()
+            else:
+                w = "-".join(x[:1].upper() + x[1:] if (j == 0 or x.lower() not in MINOR_WORDS) else x
+                             for j, x in enumerate(w.split("-")))
+            split[pi][wi] = w
+            start = w[-1] in ":.?!"
+        for pi, ws in split.items():
+            parts[pi] = " ".join(ws)
+        return f"<{m.group(1)}{''.join(parts)}</{m.group(3)}>"
+    return re.sub(r"<(h[1-4][^>]*>)([\s\S]*?)</(h[1-4])>", fix, html_text)
 def layout(title, description, nav, body, root):
     header = (SRC / "partials" / "header.html").read_text(encoding="utf-8")
     footer = (SRC / "partials" / "footer.html").read_text(encoding="utf-8")
@@ -436,8 +467,8 @@ def layout(title, description, nav, body, root):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
 <link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{root}assets/fonts/pjs-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{root}assets/fonts/pjs-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}assets/fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/css/style.css">
 </head>
 <body data-page="{esc(nav)}">
@@ -503,7 +534,7 @@ def solution_page(s, root):
     <aside class="glance" aria-label="At a glance">
       <p class="glance-title">At a glance</p>
       <div class="glance-row"><span>Services</span><strong>{len(s["offers"])}</strong></div>
-      <div class="glance-row"><span>Typical start</span><strong>4–8 week pilot</strong></div>
+      <div class="glance-row"><span>Typical start</span><strong>Short, focused pilot</strong></div>
       <div class="glance-row"><span>Existing systems</span><strong>Reused where possible</strong></div>
       {glance_extra}
     </aside>
@@ -552,13 +583,13 @@ def main():
     count = 0
     for path in sorted((SRC / "pages").glob("*.html")):
         meta, body = parse_page(path)
-        out = layout(meta["title"], meta["description"], meta.get("nav", ""), render(body, ""), "")
+        out = title_case_headings(layout(meta["title"], meta["description"], meta.get("nav", ""), render(body, ""), ""))
         (DIST / path.name).write_text(out, encoding="utf-8")
         count += 1
 
     (DIST / "solutions").mkdir()
     for s in SOLUTIONS:
-        out = layout(s["title"], s["intro"], "solutions", solution_page(s, "../"), "../")
+        out = title_case_headings(layout(s["title"], s["intro"], "solutions", solution_page(s, "../"), "../"))
         (DIST / "solutions" / f'{s["slug"]}.html').write_text(out, encoding="utf-8")
         count += 1
 
