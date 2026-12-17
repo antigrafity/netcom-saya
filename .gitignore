@@ -1,0 +1,6 @@
+.DS_Store
+website/dist/
+__pycache__/
+*.pyc
+# Raw HR source data (original job requirements); not needed to build the site
+Lowongan_V1.1.xlsx

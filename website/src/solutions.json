@@ -1,0 +1,144 @@
+[
+  {
+    "slug": "ai-intelligent-automation",
+    "title": "AI & Intelligent Automation",
+    "icon": "bot",
+    "short": "Turn repetitive work into automated workflows and make your company knowledge instantly searchable.",
+    "headline": "Let Your Team Focus on Work That Matters",
+    "intro": "Many hours are lost every week to manual data entry, document handling and repetitive questions. We help you automate these tasks safely and turn your internal knowledge into an assistant that is always available.",
+    "offers": [
+      ["Internal AI Assistant", "A generative AI assistant that answers questions from your own documents, such as SOPs, policies, product manuals and technical guides. Your data stays in an environment you control."],
+      ["Customer Service Chatbots", "Conversational assistants for your website, WhatsApp and apps, with smooth handover to a human agent when needed."],
+      ["Intelligent Document Processing", "Automatically extract data from invoices, purchase orders, delivery notes and forms, and send it straight into your business systems."],
+      ["Robotic Process Automation (RPA)", "Software robots that handle routine tasks such as data entry, reconciliation and report generation across applications."],
+      ["AI Readiness Assessment", "A structured review of your processes and data to identify where AI can deliver real value first."]
+    ],
+    "outcomesTitle": "Typical Outcomes",
+    "outcomes": ["Faster document processing", "Fewer manual errors", "Round-the-clock customer support", "Quicker access to internal knowledge"]
+  },
+  {
+    "slug": "iot-smart-monitoring",
+    "title": "IoT & Smart Monitoring",
+    "icon": "activity",
+    "short": "See the real-time condition of equipment, energy use and environments, and act before issues arise.",
+    "headline": "Know What Is Happening, as It Happens",
+    "intro": "Connected sensors give you continuous visibility into equipment health, energy consumption and environmental conditions, so you can move from reacting to problems to preventing them.",
+    "offers": [
+      ["Sensor Deployment", "Temperature, humidity, vibration, energy, water and air quality monitoring."],
+      ["IoT Connectivity", "The right network for each site, including Wi-Fi, LoRaWAN, NB-IoT and cellular."],
+      ["Equipment Integration & Retrofit", "Connect existing machines and controllers to a monitoring platform without replacing them."],
+      ["Predictive Maintenance", "Spot early warning signs of equipment failure and schedule maintenance before breakdowns happen."],
+      ["Energy & Utility Monitoring", "Track electricity, water and fuel use by site, floor or machine, and identify savings."],
+      ["Cold Chain Monitoring", "Continuous temperature tracking with instant alerts for refrigerated storage."],
+      ["Monitoring Dashboards & Alerts", "One clear view of all your sites, with notifications via email, app or WhatsApp."]
+    ],
+    "outcomesTitle": "Typical Outcomes",
+    "outcomes": ["Less unplanned downtime", "Lower energy costs", "Better compliance with quality standards", "Data-driven maintenance planning"]
+  },
+  {
+    "slug": "smart-building-systems",
+    "title": "Smart Building Systems",
+    "icon": "building",
+    "short": "Make your facilities more comfortable, energy-efficient and easier to manage.",
+    "headline": "Buildings That Run Smarter and Cost Less",
+    "intro": "Heating, cooling and lighting are among the largest operating costs of any facility. We help you control them intelligently and manage your building from a single platform.",
+    "offers": [
+      ["Building Management Systems (BMS)", "Centralized control of HVAC, lighting, pumps and other building equipment."],
+      ["Smart Lighting & Climate Control", "Occupancy- and schedule-based automation that reduces waste without compromising comfort."],
+      ["Structured Cabling", "Certified copper and fiber cabling designed for today's needs and tomorrow's growth."],
+      ["Fire Alarm & Public Address Systems", "Reliable life-safety and communication systems, integrated with building operations."],
+      ["Meeting Room & Space Booking", "Smart room booking and occupancy insights to make better use of your space."],
+      ["Integrated Facility Dashboard", "A single view of energy, equipment status and maintenance across your building."]
+    ],
+    "outcomesTitle": "Typical Outcomes",
+    "outcomes": ["Reduced energy consumption", "Improved occupant comfort", "Simpler facility management", "Support for green building goals"]
+  },
+  {
+    "slug": "data-center-critical-power",
+    "title": "Data Center Facilities & Critical Power",
+    "icon": "server",
+    "short": "Keep the physical foundation behind your IT reliable, efficient and always on.",
+    "headline": "The Foundation Your IT Depends On",
+    "intro": "Servers are only as reliable as the power, cooling and environment that support them. We design, build and maintain the physical infrastructure that keeps your systems running.",
+    "offers": [
+      ["Server Room & Micro Data Center Design and Build", "From a single rack to a modular data center."],
+      ["Critical Power", "UPS systems, power distribution units, generator integration and automatic transfer switches."],
+      ["Precision Cooling", "Cooling systems and hot/cold aisle containment designed for efficiency."],
+      ["Fire Suppression & Environmental Protection", "Clean-agent fire suppression, raised flooring and proper grounding."],
+      ["Data Center Infrastructure Management (DCIM)", "Real-time monitoring of power, temperature and rack capacity."],
+      ["Health Check & Efficiency Audit", "An assessment of your existing facility's reliability, risks and energy efficiency (PUE)."]
+    ],
+    "outcomesTitle": "Typical Outcomes",
+    "outcomes": ["Higher uptime", "Lower cooling and power costs", "Clear visibility of capacity for future growth"]
+  },
+  {
+    "slug": "modern-workplace-collaboration",
+    "title": "Modern Workplace & Collaboration",
+    "icon": "video",
+    "short": "Hybrid meeting rooms and unified communications that simply work.",
+    "headline": "Collaboration Without Friction",
+    "intro": "Hybrid work is here to stay. We create meeting spaces and communication systems that let your people connect clearly, whether they are in the room or across the country.",
+    "offers": [
+      ["Hybrid Meeting Rooms", "Cameras, audio and interactive displays ready for Microsoft Teams, Zoom and Google Meet, with one-touch join."],
+      ["Auditorium & Training Room Systems", "Professional audio-visual setups for presentations, town halls and events."],
+      ["IP Telephony & Cloud PBX", "Modern business phone systems that work across offices and mobile devices."],
+      ["Omnichannel Contact Center", "Phone, WhatsApp, email and social media conversations managed in one place."],
+      ["Digital Signage", "Centrally managed screens for internal communications, reception areas and showrooms."]
+    ],
+    "outcomesTitle": "Typical Outcomes",
+    "outcomes": ["Better meeting experiences", "Faster customer response times", "Simpler communication management"]
+  },
+  {
+    "slug": "custom-software-devops",
+    "title": "Custom Software & DevOps",
+    "icon": "code",
+    "short": "Applications built around how your business actually operates.",
+    "headline": "Software That Fits the Way You Work",
+    "intro": "When off-the-shelf applications don't match your processes, we build solutions that do, and we help you deliver software faster and more reliably.",
+    "offers": [
+      ["Web & Mobile Application Development", "Custom applications for Android, iOS and the web."],
+      ["Customer & Partner Portals", "Self-service platforms that make it easier for customers and suppliers to work with you."],
+      ["Field Service Applications", "Mobile apps for field teams that keep working without an internet connection."],
+      ["API & System Integration", "Connect older systems with newer ones so data flows where it is needed."],
+      ["DevOps & Cloud-Native Enablement", "CI/CD pipelines, containerization and infrastructure as code."],
+      ["Application Modernization", "A step-by-step approach to modernizing legacy applications without disrupting the business."],
+      ["UI/UX Design", "User research and interface design focused on ease of use."]
+    ],
+    "outcomesTitle": "Engagement Models",
+    "outcomes": ["Fixed-scope projects", "Dedicated development teams", "Sprint-based retainers"]
+  },
+  {
+    "slug": "it-procurement-asset-lifecycle",
+    "title": "IT Procurement & Asset Lifecycle",
+    "icon": "laptop",
+    "short": "One partner for sourcing, deploying, tracking and retiring your IT devices.",
+    "headline": "From Purchase Order to Responsible Retirement",
+    "intro": "Managing hundreds of devices across locations takes time and money. We simplify the entire lifecycle, from sourcing and setup to tracking and secure disposal.",
+    "offers": [
+      ["IT Procurement", "Laptops, desktops, network devices, peripherals and software licenses from trusted brands."],
+      ["Device-as-a-Service", "Rent devices on a monthly plan with scheduled refresh cycles, with no large upfront cost."],
+      ["Staging & Deployment", "Devices arrive pre-configured, labeled and ready to use from day one."],
+      ["IT Asset Management", "Track every device from deployment to retirement, including location, user and warranty status."],
+      ["Secure Data Wiping & Certified Disposal", "Environmentally responsible disposal with certified data destruction."]
+    ],
+    "outcomesTitle": "Typical Outcomes",
+    "outcomes": ["Faster onboarding for new employees", "Predictable IT spending", "Complete visibility of your IT assets", "Responsible end-of-life handling"]
+  },
+  {
+    "slug": "it-training-talent-services",
+    "title": "IT Training & Talent Services",
+    "icon": "graduation",
+    "short": "Upskill your team and add the expertise you need, when you need it.",
+    "headline": "Technology Works Best When People Are Ready",
+    "intro": "New technology only delivers value when your people know how to use it. We help build skills inside your organization and provide experienced professionals when you need extra capacity.",
+    "offers": [
+      ["User & Administrator Training", "Included with every solution we implement."],
+      ["Technical Upskilling Programs", "Courses in cloud, networking, data and IT operations for your IT team."],
+      ["AI Literacy Workshops", "Practical sessions that help managers and employees use AI tools effectively and responsibly."],
+      ["IT Staff Augmentation", "Developers, engineers and technicians to support your projects on a flexible basis."],
+      ["Resident Engineers", "On-site specialists for long-term projects and operations."]
+    ],
+    "outcomesTitle": "",
+    "outcomes": []
+  }
+]

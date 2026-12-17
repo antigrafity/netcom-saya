@@ -1,0 +1,135 @@
+[
+  {
+    "level": "Manager",
+    "title": "Project Manager",
+    "requirements": [
+      "Bachelor’s degree or higher in Information Technology, Computer Science, Engineering, or a related field.",
+      "Minimum 5 years of experience in project management, with a strong portfolio of end-to-end delivery across multi-stakeholder IT projects.",
+      "Experience managing projects for regulated enterprise clients is an advantage.",
+      "Experience managing cybersecurity, system integration, or large-scale network and system monitoring projects is an advantage.",
+      "Proven success managing cross-functional teams and delivering projects in regulated or mission-critical settings.",
+      "Certified in PMP®, PRINCE2®, or other internationally recognized project management frameworks are highly valued.",
+      "Solid understanding of both Agile and Waterfall methodologies; capable of tailoring hybrid approaches depending on project needs.",
+      "Excellent communication, leadership, and conflict resolution skills.",
+      "Demonstrated ability to manage multiple complex projects simultaneously.",
+      "Fluent in English and Bahasa Indonesia, both written and verbal.",
+      "High integrity, strategic mindset, and proactive attitude.",
+      "Willing to travel domestically if required by project."
+    ],
+    "responsibilities": [
+      "Develop and execute comprehensive project plans, risk mitigation strategies, and stakeholder communication frameworks.",
+      "Drive projects to completion with strong attention to quality, budget control, and resource allocation.",
+      "Ensure alignment of project deliverables with business objectives, regulatory requirements, and client expectations.",
+      "Actively monitor project health, identify deviations early, and implement corrective actions swiftly.",
+      "Manage project scope and change requests with proper documentation and impact analysis.",
+      "Lead cross-functional project teams, ensuring clarity in roles, timelines, and accountability.",
+      "Provide regular updates to internal and external stakeholders, including executive summaries and progress reports.",
+      "Propose and implement innovative improvements to systems, services, or workflows based on post-project evaluation and feedback.",
+      "Ensure full compliance with project governance, audit standards, and documentation protocols."
+    ]
+  },
+  {
+    "level": "Manager",
+    "title": "Product Engineering Manager",
+    "requirements": [
+      "Bachelor's degree (S1) in Mechanical Engineering, Electrical Engineering, Industrial Engineering, or a related field; Master's degree preferred.",
+      "Minimum 8 years of experience in product engineering, with at least 3 years in a managerial role.",
+      "Strong team management skills and ability to motivate and develop team members.",
+      "Sharp analytical skills and ability to solve complex problems.",
+      "Understanding of quality standards and regulatory requirements in related industries.",
+      "Excellent communication skills and ability to collaborate with various departments.",
+      "Ability to adapt to change and work in a dynamic environment.",
+      "Deep understanding of engineering principles, product design, and project management.",
+      "Experience in developing and launching new products from concept to mass production."
+    ],
+    "responsibilities": [
+      "Design product development strategies aligned with market needs and company business objectives.",
+      "Oversee the entire product design and development process, from conceptual stage to mass production.",
+      "Collaborate with cross-functional teams to ensure products meet quality standards and customer requirements.",
+      "Manage product development projects, ensuring each phase runs according to established schedules and budgets.",
+      "Coordinate with other teams to ensure effective integration of new products to market.",
+      "Prepare regular reports on project progress and provide updates to senior management.",
+      "Identify opportunities for innovation in product development and process improvements.",
+      "Lead, mentor, and develop Product Engineering team members to achieve maximum performance.",
+      "Ensure all developed products meet strict quality standards and regulatory requirements.",
+      "Manage budgets and available resources for product development, including materials, labour, and technology."
+    ]
+  },
+  {
+    "level": "Supervisor",
+    "title": "Electronic Embedded System Supervisor",
+    "requirements": [
+      "Minimum S1 degree in Electrical Engineering, Computer Engineering, Mechatronics, or a related field.",
+      "Minimum 2–3 years of experience as Lead Engineer / Supervisor / Section Head.",
+      "Technical leadership capability.",
+      "Problem solving and decision making skills.",
+      "Project and risk management experience.",
+      "Communication and cross-functional coordination skills.",
+      "Embedded system architecture knowledge.",
+      "Electronic circuit design and analysis expertise.",
+      "Microcontroller and SoC programming proficiency.",
+      "RTOS and low-level firmware development experience."
+    ],
+    "responsibilities": [
+      "Lead and manage the Electronic & Embedded System Engineer team.",
+      "Develop embedded system architecture (hardware, firmware, and interface).",
+      "Oversee schematic design, PCB layout, and electronic component selection.",
+      "Direct firmware development (MCU, SoC, RTOS, bare metal).",
+      "Ensure optimal hardware–firmware–software integration.",
+      "Control prototyping, debugging, and system validation processes.",
+      "Ensure compliance with technical standards, safety, and regulations.",
+      "Prepare and review technical documentation (design documents, test reports, BOM).",
+      "Coordinate with the QA team for testing and product quality improvement.",
+      "Identify technical risks and develop mitigation strategies."
+    ]
+  },
+  {
+    "level": "Staff",
+    "title": "Presales",
+    "requirements": [
+      "Bachelor’s degree in Informatics Engineering, Information Systems, Computer Science, or a related field.",
+      "Minimum 2 years of experience in presales, solution architecture, or technical consulting.",
+      "Strong analytical skills to develop solutions based on user requirements and business processes.",
+      "Strong understanding of technology product and solution integration, particularly in software and applications, connectivity, cybersecurity, and IT infrastructure.",
+      "Ability to develop and present technology solutions in both business and technical terms.",
+      "Excellent communication, negotiation, and analytical skills.",
+      "Ability to collaborate across teams and manage multiple projects simultaneously.",
+      "Proficiency in English is an advantage.",
+      "Experience working in a dynamic, fast-paced environment."
+    ],
+    "responsibilities": [
+      "Collaborate with the sales team to understand client requirements and develop appropriate technology solutions.",
+      "Analyze customers’ business processes and technical challenges to design IT solutions, including software, hardware, and system integration.",
+      "Prepare and deliver technical presentations to prospective clients.",
+      "Develop technical proposal documents, including Functional Specification Documents (FSD), Technical Solution Documents (TSD), and implementation timeline and cost estimates.",
+      "Conduct product demonstrations and proof of concept (POC) activities based on client requirements.",
+      "Provide technical support throughout the tender process, negotiations, and deal closing.",
+      "Coordinate with vendors/principals regarding solutions, features, and the latest product roadmaps.",
+      "Act as a liaison between the sales and technical teams (engineers/developers) to ensure the proposed solutions meet client requirements.",
+      "Develop system planning and configuration based on project requirements.",
+      "Learn and evaluate existing products as well as new products and solutions, particularly in IT infrastructure, software and applications, connectivity, and cybersecurity."
+    ]
+  },
+  {
+    "level": "Staff",
+    "title": "Account Manager",
+    "requirements": [
+      "Experience as an Account Manager, Sales Executive, or Business Development professional, preferably with extensive fieldwork experience.",
+      "Experienced in handling corporate and enterprise clients.",
+      "Strong communication, presentation, and negotiation skills.",
+      "Proactive in building relationships and identifying customer needs.",
+      "Eager to learn, particularly in understanding products and solutions.",
+      "Accustomed to preparing regular activity and performance reports.",
+      "Able to work independently and collaboratively as part of a team."
+    ],
+    "responsibilities": [
+      "Build, develop, and maintain strong relationships with existing and prospective customers.",
+      "Conduct regular field visits to introduce the company and its products to clients.",
+      "Identify customer needs and provide appropriate solutions.",
+      "Actively engage with existing and prospective clients to generate new business opportunities.",
+      "Coordinate with internal teams throughout the proposal and implementation processes.",
+      "Develop a comprehensive understanding of product knowledge.",
+      "Prepare regular reports on sales activities, customer visits, and business opportunity progress."
+    ]
+  }
+]

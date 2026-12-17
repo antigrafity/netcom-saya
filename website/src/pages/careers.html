@@ -1,0 +1,74 @@
+---
+title: Careers
+description: Join a team of engineers, developers and problem-solvers building technology people actually use. See our open positions.
+nav: careers
+---
+<section class="page-hero">
+  <div class="container page-hero-grid">
+    <div>
+      <p class="eyebrow eyebrow--light">Careers</p>
+      <h1>Build Technology <span class="accent">People Actually Use</span></h1>
+      <p class="lead">We are a team of engineers, developers and problem-solvers who enjoy seeing technology make a real difference in everyday operations. If you are curious, hands-on and love learning, we would like to meet you.</p>
+      <div class="btn-row"><a class="btn btn--primary btn--lg" href="#open-positions">See open positions {{icon:arrow}}</a></div>
+    </div>
+    <div class="hero-media hero-media--page">
+    {{mosaic:computer-lab.webp|Computer lab with rows of workstations;code-monitors.webp|Monitors showing code on a desk;pcb-green.webp|Close-up of a green circuit board}}
+    <aside class="glance" aria-label="Why join us">
+      <p class="glance-title">Why join us</p>
+      <div class="glance-row glance-row--stack"><strong>Real impact</strong><span>Your work is installed, used and measured in the real world.</span></div>
+      <div class="glance-row glance-row--stack"><strong>Broad exposure</strong><span>Work across AI, IoT, facilities, software and collaboration technologies.</span></div>
+      <div class="glance-row glance-row--stack"><strong>Supportive team</strong><span>Collaborative culture where questions are welcome.</span></div>
+      <!-- TODO: add "Continuous learning" and "Benefits" once the actual policy (training budget, BPJS, insurance, leave) is confirmed. -->
+    </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="open-positions">
+  <div class="container">
+    <div class="list-head">
+      <div><p class="eyebrow">Open positions</p><h2>Current openings</h2></div>
+      {{JOB_FILTERS}}
+    </div>
+    <p class="visually-hidden" role="status" id="job-list-status"></p>
+    <!-- Positions are generated from src/careers.json (source: Lowongan_V1.1.xlsx). -->
+    {{JOBS}}
+  </div>
+</section>
+
+<section class="gallery-band" aria-hidden="true">
+  <figure>{{photo:iot-components.webp|}}</figure>
+  <figure>{{photo:terminal.webp|}}</figure>
+  <figure>{{photo:meeting-room.webp|}}</figure>
+  <figure>{{photo:cable-tray.webp|}}</figure>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="split-head">
+      <div><p class="eyebrow">Hiring process</p><h2>What to expect</h2></div>
+      <p class="lead">A clear, five-step process from your first application to an offer.</p>
+    </div>
+    <ol class="hire-steps">
+      <li class="reveal"><span>01</span><strong>Submit your CV</strong></li>
+      <li class="reveal"><span>02</span><strong>Initial conversation</strong></li>
+      <li class="reveal"><span>03</span><strong>Technical assessment</strong></li>
+      <li class="reveal"><span>04</span><strong>Interview with the team</strong></li>
+      <li class="reveal"><span>05</span><strong>Offer</strong></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta cta--single reveal">
+      <div class="cta-copy">
+        <p class="eyebrow eyebrow--light">Open application</p>
+        <h2>Don't see a matching role?</h2>
+        <p>Get in touch and tell us how you'd like to contribute.</p>
+        <!-- TODO: replace with a mailto: link once the careers email address is confirmed. -->
+        <div class="btn-row"><a class="btn btn--primary btn--lg" href="contact.html?position=General%20application">Get in Touch {{icon:arrow}}</a></div>
+      </div>
+    </div>
+  </div>
+</section>
