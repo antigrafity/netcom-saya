@@ -749,7 +749,12 @@ h3, h4 { font-weight: 600; letter-spacing: -.015em; }
 /* ---------- Justified text: every description is justified, never hyphenated ---------- */
 body { -webkit-hyphens: none; hyphens: none; }
 main p, main li, .site-footer p, .mega-aside p { text-align: justify; text-justify: inter-word; }
-h1, h2, h3, h4, strong, .eyebrow, .btn, .hs-title, .float-card, .glance-row strong { text-align: left; }
+h1, h2, h3, h4, strong, .eyebrow, .footer-big, .btn, .hs-title, .float-card, .glance-row strong { text-align: left; }
 .glance-row strong { text-align: right; }
 .glance-row--stack strong { text-align: left; }
 .pager-next { text-align: right; }
+.nowrap { white-space: nowrap; }
+
+/* Generated icon images replace line icons when present in assets/img/icons/ */
+img.icon-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+:has(> img.icon-img) { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }

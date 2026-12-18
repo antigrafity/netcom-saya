@@ -83,8 +83,18 @@ ICONS = {
 }
 
 
+ICON_DIR = BASE / "assets" / "img" / "icons"
+def icon_image(name):
+    for ext in ("webp", "png"):
+        if (ICON_DIR / f"{name}.{ext}").exists():
+            return f"{name}.{ext}"
+    return None
 def icon(name, cls=""):
     c = f' class="{cls}"' if cls else ""
+    img = icon_image(name)
+    if img:
+        return (f'<img class="icon-img{" " + cls if cls else ""}" src="__ROOT__assets/img/icons/{img}" alt="" '
+                f'width="64" height="64" loading="lazy" decoding="async">')
     return (f'<svg{c} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{ICONS[name]}</svg>')
 
@@ -124,9 +134,6 @@ SOLUTION_PHOTOS = {
     "it-procurement-asset-lifecycle": [("devices-desk.webp", "Laptop, tablet and smartphone on a desk"),
                                        ("laptop-tablet.webp", "Laptop, tablet and phone on a wooden desk"),
                                        ("copier.webp", "Control panel of an office copier")],
-    "it-training-talent-services": [("computer-lab.webp", "Computer lab with rows of workstations"),
-                                    ("classroom.webp", "Empty training room with desks and a board"),
-                                    ("charts-tablet.webp", "Laptop and tablet showing charts")],
 }
 
 
@@ -152,7 +159,7 @@ NAV = [
     ("home", "Home", "index.html"),
     ("about", "About Us", "about.html"),
     ("solutions", "Solutions", "solutions.html"),
-    ("insights", "Insights", "insights.html"),
+    # ("insights", "Insights", "insights.html"),  # hidden until articles are written
     ("careers", "Careers", "careers.html"),
 ]
 
@@ -247,7 +254,7 @@ def hero_solutions(root):
         for i, s in enumerate(SOLUTIONS, 1))
     return f'''<div class="hero-solutions">
   <div class="hs-head">
-    <p class="hs-title"><span class="hs-count">{len(SOLUTIONS)}</span><span>Solution Areas, One Partner<small>From AI and IoT to data centers, workplaces and training.</small></span></p>
+    <p class="hs-title"><span class="hs-count">{len(SOLUTIONS)}</span><span>Solution Areas, One Partner<small>From AI and IoT to data centers, workplaces and IT devices.</small></span></p>
     <a class="text-link text-link--light" href="{root}solutions.html">View all solutions {icon("arrow")}</a>
   </div>
   <ul class="hs-list">{items}</ul>
@@ -397,6 +404,48 @@ def cta(root):
 </div></section>'''
 
 
+# ---------- Home page (corporate layout, styled by assets/css/home.css) ----------
+def h_sol_icon(root, s):
+    extra = " h-sol-icon--img" if icon_image(s["icon"]) else ""
+    return f'<span class="h-sol-icon{extra}">{icon(s["icon"])}</span>'
+def h_solutions(root):
+    out = []
+    for i, s in enumerate(SOLUTIONS, 1):
+        name, alt = SOLUTION_PHOTOS[s["slug"]][0]
+        offers = "".join(f"<li>{icon('check')}<span>{esc(o[0])}</span></li>" for o in s["offers"])
+        outcomes = "".join(f"<li>{esc(o)}</li>" for o in s["outcomes"])
+        is_open = " open" if i == 1 else ""
+        out.append(
+            f'<details class="h-sol" name="h-sol"{is_open}>'
+            f'<summary><span class="h-sol-num">{i:02d}</span>{h_sol_icon(root, s)}'
+            f'<h3>{esc(s["title"])}</h3><span class="h-sol-short">{esc(s["short"])}</span>'
+            f'<span class="h-sol-toggle" aria-hidden="true">{icon("plus")}</span></summary>'
+            f'<div class="h-sol-body"><figure class="h-sol-photo">{photo(root, name, alt)}</figure>'
+            f'<div class="h-sol-copy"><h4>{esc(s["headline"])}</h4><p>{esc(s["intro"])}</p>'
+            f'<div class="h-sol-cols"><div><p class="h-label">What we offer</p><ul class="h-checks">{offers}</ul></div>'
+            f'<div><p class="h-label">{esc(s["outcomesTitle"])}</p><ul class="h-outcomes">{outcomes}</ul></div></div>'
+            f'<a class="btn btn--primary" href="{root}solutions/{s["slug"]}.html">Explore {esc(s["title"])} {icon("arrow")}</a>'
+            f'</div></div></details>')
+    return f'<div class="h-sols">{"".join(out)}</div>'
+def h_process():
+    steps = "".join(
+        f'<li class="reveal"><span class="h-step-num">{i:02d}</span><p class="h-step-meta">{esc(meta)}</p>'
+        f'<h3>{esc(title)}</h3><p>{esc(text)}</p></li>'
+        for i, (title, meta, text) in enumerate(PROCESS, 1))
+    return f'<ol class="h-steps">{steps}</ol>'
+def h_audience(root):
+    rows = "".join(
+        f'<li class="reveal"><figure>{photo(root, AUDIENCE_PHOTOS[i], "")}</figure>'
+        f'<div class="h-aud-text"><span class="h-aud-icon">{icon(ic)}</span><h3>{esc(t)}</h3><p>{esc(d[:1].upper() + d[1:])}</p></div></li>'
+        for i, (ic, t, d) in enumerate(AUDIENCE))
+    return f'<ul class="h-aud">{rows}</ul>'
+def h_cta(root):
+    return (f'<section class="h-cta"><div class="container h-cta-grid"><div class="h-cta-copy">'
+            f'<p class="h-kicker h-kicker--light">Next step</p>'
+            f'<h2>Have an Idea but Not Sure Where to Start?</h2>'
+            f'<p>Tell us about your operational challenge. In one discovery session, we will help you map out a realistic solution, including an estimated timeline and budget.</p>'
+            f'<a class="btn btn--primary btn--lg" href="{root}contact.html">Request a Free Discovery Session {icon("arrow")}</a>'
+            f'</div><div class="h-cta-steps">{next_steps()}</div></div></section>')
 def render(text, root):
     reps = {
         "{{SOLUTION_EXPLORER}}": lambda: solution_explorer(root),
@@ -412,6 +461,10 @@ def render(text, root):
         "{{JOB_FILTERS}}": job_filters,
         "{{JOBS}}": lambda: jobs_html(root),
         "{{CTA}}": lambda: cta(root),
+        "{{H_SOLUTIONS}}": lambda: h_solutions(root),
+        "{{H_PROCESS}}": h_process,
+        "{{H_AUDIENCE}}": lambda: h_audience(root),
+        "{{H_CTA}}": lambda: h_cta(root),
     }
     for k, fn in reps.items():
         if k in text:
@@ -425,6 +478,14 @@ def render(text, root):
 # Headings use title case: capitalize every word except articles, conjunctions and short prepositions.
 MINOR_WORDS = {"a", "an", "the", "and", "but", "or", "nor", "for", "so", "yet", "as", "at", "by",
                "in", "of", "on", "to", "up", "via", "vs.", "per", "with"}
+def keep_hyphenated_words(html_text):
+    """Put a word joiner after each hyphen in words like "hands-on" inside paragraphs and
+    list items, so a line never ends with a dangling hyphen."""
+    def fix_block(m):
+        inner = re.sub(r"(^|>)([^<]+)", lambda t: t.group(1) + re.sub(
+            r"(?<![\w/.-])(\w+(?:-\w+)+)(?![\w/.-])", lambda w: w.group(1).replace("-", "-\u2060"), t.group(2)), m.group(2))
+        return f"<{m.group(1)}{inner}</{m.group(3)}>"
+    return re.sub(r"<((?:p|li|h[1-4])(?:\s[^>]*)?>)([\s\S]*?)</(p|li|h[1-4])>", fix_block, html_text)
 def title_case_headings(html_text):
     def fix(m):
         parts = re.split(r"(<[^>]+>)", m.group(2))
@@ -455,6 +516,7 @@ def layout(title, description, nav, body, root):
     footer = footer.replace("{{FOOTER_SOLUTIONS}}", footer_solutions)
     full_title = render(f"{title} | {COMPANY}" if title != COMPANY else COMPANY, root)
     desc = render(description, root)
+    home_css = f'<link rel="stylesheet" href="{root}assets/css/home.css">\n' if nav == "home" else ""
     page = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -470,6 +532,7 @@ def layout(title, description, nav, body, root):
 <link rel="preload" href="{root}assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/css/style.css">
+{home_css}<link rel="stylesheet" href="{root}assets/css/corp.css">
 </head>
 <body data-page="{esc(nav)}">
 {header}
@@ -583,13 +646,15 @@ def main():
     count = 0
     for path in sorted((SRC / "pages").glob("*.html")):
         meta, body = parse_page(path)
-        out = title_case_headings(layout(meta["title"], meta["description"], meta.get("nav", ""), render(body, ""), ""))
+        if meta.get("hidden") == "true":
+            continue
+        out = keep_hyphenated_words(title_case_headings(layout(meta["title"], meta["description"], meta.get("nav", ""), render(body, ""), ""))).replace("__ROOT__", "")
         (DIST / path.name).write_text(out, encoding="utf-8")
         count += 1
 
     (DIST / "solutions").mkdir()
     for s in SOLUTIONS:
-        out = title_case_headings(layout(s["title"], s["intro"], "solutions", solution_page(s, "../"), "../"))
+        out = keep_hyphenated_words(title_case_headings(layout(s["title"], s["intro"], "solutions", solution_page(s, "../"), "../"))).replace("__ROOT__", "../")
         (DIST / "solutions" / f'{s["slug"]}.html').write_text(out, encoding="utf-8")
         count += 1
 

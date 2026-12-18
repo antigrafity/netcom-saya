@@ -1,0 +1,225 @@
+/* Site-wide corporate layer, loaded on every page after style.css (and home.css on Home).
+   Brings the inner pages in line with the Home redesign: soft 12/16/20px corners,
+   1px rules instead of shadows, icons without boxes, solid colors, no gradients or glow. */
+:root { --r: 14px; --r-lg: 20px; --r-xl: 20px; --c-rule: #c9d3e3; --c-rule-dark: rgba(255, 255, 255, .16); }
+
+/* ---------- Helpers ---------- */
+span.nowrap { display: inline !important; width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: inherit !important; font: inherit !important; white-space: nowrap; }
+.site-footer .footer-big, .eyebrow, .tag, .tl-meta, .mv-title, .glance-title, .sol-side-title { text-align: left; }
+
+/* ---------- Buttons, chips, links ---------- */
+.btn { border-radius: 12px; }
+.btn:hover, .btn--primary:hover { transform: none; }
+.chip-btn, .jump a, .chips li, .job-level, .glance-row--list li { border-radius: 10px; }
+.chip-btn span { border-radius: 6px; }
+
+/* ---------- Eyebrow: red rule, same as Home kicker ---------- */
+.eyebrow { gap: 14px; letter-spacing: .16em; }
+.eyebrow::before { width: 32px; height: 2px; border-radius: 0; background: currentColor; box-shadow: none; margin-right: 0; }
+.eyebrow--light::before, .section--navy .eyebrow::before, .section--dark .eyebrow::before { background: currentColor; box-shadow: none; }
+.eyebrow-icon { width: auto; height: auto; background: none; border-radius: 0; color: currentColor; }
+.eyebrow-icon svg { width: 22px; height: 22px; }
+
+/* ---------- Page hero: red edge, no decorative arc ---------- */
+.page-hero { position: relative; overflow: hidden; }
+.page-hero::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--red-700); }
+.hero::after, .page-hero::after { display: none; }
+.mosaic { gap: 14px; }
+.mosaic figure, .hero-photo, .story-photo, .faq-photo, .aside-photo, .sol-gallery figure { border-radius: 16px; }
+.glance { border-radius: 16px; }
+.hero-media--page .glance { box-shadow: inset 4px 0 0 var(--red-700); }
+
+/* ---------- Section heads: rule under the heading row ---------- */
+.section--alt { background: var(--navy-100); }
+
+/* ---------- Icons without boxes ---------- */
+.aud-icon, .aud:nth-child(even) .aud-icon, .section--navy .aud-icon, .section--navy .aud:nth-child(even) .aud-icon,
+.diff-list li > span:not(.nowrap), .mega-icon, .ns-icon, .next-steps li:first-child .ns-icon {
+  width: 32px; height: 32px; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.aud-icon svg, .diff-list li > span:not(.nowrap) svg, .ns-icon svg { width: 28px; height: 28px; }
+.mega-icon svg { width: 24px; height: 24px; }
+.mega-list a:hover .mega-icon { background: transparent; color: var(--red-700); }
+.aud-icon { color: var(--red-700); }
+.aud:nth-child(even) .aud-icon { color: var(--navy-800); }
+.section--navy .aud-icon { color: #ff8f8f; }
+.section--navy .aud:nth-child(even) .aud-icon { color: #fff; }
+.aud-text .aud-icon { margin: 0 0 12px; border: 0; box-sizing: border-box; }
+.ns-icon { color: #fff; }
+.next-steps li:first-child .ns-icon { color: #ff5a5a; }
+.diff-list li > span:not(.nowrap) { color: var(--red-700); }
+
+/* Solution cards: icon sits in the body, not on a tile over the photo */
+.sol-icon { position: static; width: 32px; height: 32px; margin: 22px 24px 0; background: transparent; border: 0; box-shadow: none; color: var(--navy-800); border-radius: 0; transition: color .2s; }
+.sol-icon svg { width: 30px; height: 30px; }
+.sol-card:hover .sol-icon { background: transparent; color: var(--red-700); }
+.sol-media { display: flex; flex-direction: column; aspect-ratio: auto; background: none; }
+.sol-media img, .sol-media picture { aspect-ratio: 16 / 10; }
+.sol-card:nth-child(1) .sol-media img, .sol-card:nth-child(2) .sol-media img { aspect-ratio: 16 / 8; }
+.sol-card:nth-child(1) .sol-media, .sol-card:nth-child(2) .sol-media { aspect-ratio: auto; }
+.sol-body { padding: 14px 24px 24px; }
+.sol-num { top: -30px; color: var(--navy-700); font-family: var(--font-display); }
+
+/* ---------- Cards: flat, rounded, rule on hover instead of lift ---------- */
+.sol-card, .insight, .job, .pager a, .aside-card, .form-card, .hire-steps li, .aud-grid, .cta-steps { border-radius: 20px; box-shadow: none; }
+.sol-card:hover, .insight:hover { transform: none; box-shadow: inset 0 3px 0 var(--red-700); border-color: var(--c-rule); }
+.sol-card, .insight { border-color: var(--c-rule); }
+.insight:hover .insight-photo img { transform: none; }
+.job:hover, .job[open] { box-shadow: none; border-color: var(--navy-800); }
+.pager a:hover { box-shadow: none; }
+.form-card { border-color: var(--c-rule); }
+.aud-grid { overflow: hidden; }
+.aud-photo { border-radius: 0; }
+
+/* ---------- Values: ruled columns like Home "Approach" ---------- */
+.values { gap: 0; border-top: 2px solid var(--navy-800); }
+.values li { border: 0; border-radius: 0; background: transparent; padding: 28px 24px 8px; }
+.values li:first-child { padding-left: 0; }
+.values li + li { border-left: 1px solid var(--c-rule); }
+.values li:hover { background: transparent; transform: none; }
+.values li:hover h3 { color: var(--red-700); }
+.values li:hover p { color: var(--muted); }
+.values li:hover .v-num { color: var(--red-700); }
+.v-num { font-family: var(--font-display); font-size: 2.6rem; font-weight: 700; line-height: 1; letter-spacing: -.03em; margin-bottom: 24px; }
+
+/* Mission / vision and differentiators */
+.mv { border-radius: 16px; box-shadow: inset 4px 0 0 var(--red-700); }
+.mv--light { box-shadow: inset 4px 0 0 var(--navy-800); background: #fff; }
+.diff-list { gap: 0; border-top: 2px solid var(--navy-800); }
+.diff-list li { border-radius: 0; background: transparent; padding: 24px 20px 24px 0; border-bottom: 1px solid var(--c-rule); }
+.diff-list li:nth-child(even) { padding: 24px 0 24px 20px; border-left: 1px solid var(--c-rule); }
+
+/* ---------- Process timeline: numbered columns like Home "How We Work" ---------- */
+.timeline { gap: 0; }
+.timeline::before { display: none; }
+.tl-step { padding: 32px 24px 0; border-top: 1px solid var(--c-rule); }
+.tl-step:first-child { padding-left: 0; }
+.tl-step + .tl-step { border-left: 1px solid var(--c-rule); }
+.tl-step::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--navy-800); }
+.tl-step:nth-child(2)::before { background: var(--red-700); height: 5px; top: -3px; }
+.tl-dot, .tl-step:nth-child(2) .tl-dot { display: block; width: auto; height: auto; margin: 0 0 18px; border: 0; border-radius: 0; background: none; color: var(--navy-800); font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; line-height: 1; letter-spacing: -.03em; place-items: initial; }
+.tl-step:nth-child(2) .tl-dot { color: var(--red-700); }
+.section--dark .tl-step, .section--navy .tl-step { border-color: var(--c-rule-dark); }
+.section--dark .tl-step::before, .section--navy .tl-step::before { background: rgba(255, 255, 255, .5); }
+.section--dark .tl-step:nth-child(2)::before, .section--navy .tl-step:nth-child(2)::before { background: var(--red-500); }
+.section--dark .tl-dot, .section--navy .tl-dot { background: none; color: #fff; border: 0; }
+.section--dark .tl-step:nth-child(2) .tl-dot, .section--navy .tl-step:nth-child(2) .tl-dot { background: none; color: #ff5a5a; }
+/* Vertical variant on solution pages */
+.sol-main .tl-step { display: grid; grid-template-columns: 72px 1fr; column-gap: 20px; padding: 24px 0; border-left: 0; border-top: 1px solid var(--c-rule); }
+.sol-main .tl-step::before { display: none; }
+.sol-main .tl-step:last-child { border-bottom: 1px solid var(--c-rule); }
+.sol-main .tl-dot { grid-row: span 3; margin: 0; font-size: 2rem; }
+.sol-main .timeline { border-top: 2px solid var(--navy-800); }
+
+/* ---------- Solution page details ---------- */
+.offer-num { color: var(--red-700); -webkit-text-stroke: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; }
+.offer-list { border-top: 2px solid var(--navy-800); }
+.outcome-grid { gap: 0; border-top: 2px solid var(--navy-800); }
+.outcome-grid li, .outcome-grid li:nth-child(4n+2), .outcome-grid li:nth-child(4n+3) { border-radius: 0; background: transparent; color: var(--navy-800); padding: 20px 20px 20px 0; border-bottom: 1px solid var(--c-rule); }
+.outcome-grid li:nth-child(even) { padding: 20px 0 20px 20px; border-left: 1px solid var(--c-rule); }
+.outcome-grid li > span:not(.nowrap) { width: 24px; height: 24px; background: transparent; color: var(--red-700); border-radius: 0; }
+.outcome-grid li > span:not(.nowrap) svg { width: 22px; height: 22px; }
+.sol-side a { border-radius: 0 10px 10px 0; }
+.sol-side li { text-align: left; }
+
+/* ---------- Hiring steps: ruled columns ---------- */
+.hire-steps { gap: 0; border-top: 2px solid var(--navy-800); }
+.hire-steps li { border: 0; border-radius: 0; background: transparent; padding: 28px 24px 8px; min-height: 0; }
+.hire-steps li:first-child { padding-left: 0; }
+.hire-steps li + li { border-left: 1px solid var(--c-rule); }
+.hire-steps span:not(.nowrap) { color: var(--navy-800); -webkit-text-stroke: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: -.03em; margin-bottom: 20px; }
+.hire-steps li:last-child { background: transparent; }
+.hire-steps li:last-child strong { color: var(--navy-800); }
+.hire-steps li:last-child span:not(.nowrap) { color: var(--red-700); -webkit-text-stroke: 0; }
+.hire-steps strong { margin-top: 0; }
+
+/* ---------- CTA panel ---------- */
+.cta { border-radius: 20px; box-shadow: inset 6px 0 0 var(--red-700); }
+.cta::before, .cta::after { display: none; }
+.cta-steps { border-radius: 16px; }
+
+/* ---------- Contact ---------- */
+.aside-dark { border-radius: 20px; box-shadow: inset 4px 0 0 var(--red-700); }
+.field input, .field select, .field textarea { border-radius: 12px; }
+.faq .plus { border-radius: 10px; }
+.faq details:first-child { border-top: 2px solid var(--navy-800); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 1100px) {
+  .values, .hire-steps { border-top: 0; column-gap: 28px; }
+  .values li, .values li:first-child, .hire-steps li, .hire-steps li:first-child { padding: 24px 0; border-left: 0; border-top: 2px solid var(--navy-800); }
+  .values li + li, .hire-steps li + li { border-left: 0; }
+  .tl-step, .tl-step:first-child { padding: 28px 0 24px; border-left: 0; }
+  .tl-step + .tl-step { border-left: 0; }
+}
+@media (max-width: 760px) {
+  .diff-list li, .diff-list li:nth-child(even), .outcome-grid li, .outcome-grid li:nth-child(even) { padding: 20px 0; border-left: 0; }
+}
+@media (max-width: 600px) {
+  .page-hero .btn-row, .cta .btn-row { flex-direction: column; align-items: stretch; }
+  .page-hero .btn-row .btn, .cta .btn-row .btn { width: 100%; white-space: normal; text-align: center; }
+  .cta > * { min-width: 0; }
+  .cta { padding: 32px 20px; }
+  .cta-steps { padding: 22px 18px; }
+  .cta { box-shadow: inset 0 5px 0 var(--red-700); }
+}
+
+/* Solutions grid with seven cards: the last card spans the full row */
+.sol-card:last-child { grid-column: 1 / -1; }
+.sol-card:last-child .sol-media img { aspect-ratio: 21 / 7; }
+@media (max-width: 600px) { .sol-card:last-child .sol-media img { aspect-ratio: 16 / 10; } }
+
+/* ---------- Texture layer: dot grid + logo swoosh, solid fills only (no gradients, no glow) ---------- */
+:root {
+  --dots-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='2' cy='2' r='1.3' fill='%23ffffff' fill-opacity='.16'/%3E%3C/svg%3E");
+  --dots-navy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='2' cy='2' r='1.3' fill='%23162E54' fill-opacity='.16'/%3E%3C/svg%3E");
+  --swoosh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cpath d='M8 46c6 10 26 4 44-26' stroke='%23ffffff' stroke-opacity='.08' stroke-width='.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.h-hero, .page-hero, .h-section--navy, .h-section--dark, .section--dark, .section--navy, .h-section--tint, .section--alt, .h-cta, .site-footer { position: relative; isolation: isolate; }
+/* Heroes: large swoosh from the logo behind the copy, dot grid in the lower-left corner */
+.h-hero::after, .page-hero::after {
+  content: ""; display: block; position: absolute; z-index: -1; pointer-events: none;
+  inset: auto; left: -6%; bottom: -38%; width: min(1100px, 90vw); aspect-ratio: 1; height: auto;
+  border: 0; border-radius: 0; background: var(--swoosh) no-repeat center / contain; }
+.h-hero > .container::before, .page-hero > .container::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; right: -40px; bottom: -64px; width: 330px; height: 176px;
+  background: var(--dots-light); }
+.h-hero > .container, .page-hero > .container { position: relative; }
+/* Dark and tinted sections: dot grid in the top-right corner */
+.h-section--navy::after, .h-section--dark::after, .section--dark::after, .section--navy::after, .h-cta::after, .site-footer::after,
+.h-section--tint::after, .section--alt::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; top: 0; right: 0; width: min(330px, 40vw); height: 176px;
+  background: var(--dots-light); }
+.h-section--tint::after, .section--alt::after { background: var(--dots-navy); }
+.site-footer::after { top: auto; bottom: 0; left: 0; right: auto; }
+/* Red corner tick on the dotted block in tinted sections */
+.h-section--tint::before, .section--alt::before {
+  content: ""; position: absolute; z-index: -1; top: 0; right: min(330px, 40vw); width: 56px; height: 4px; background: var(--red-700); border-radius: 0 0 4px 4px; }
+
+/* ---------- Photo bands: rounded tiles. Only clickable cards react to hover ---------- */
+.gallery-band { gap: 10px; padding: 10px; background: #fff; }
+.gallery-band figure { border-radius: 16px; }
+.section--dark + .gallery-band, .gallery-band:has(+ .section--dark) { background: #fff; }
+.gallery-band img, .sol-media img, .h-place img, .h-pillar figure img, .h-aud img, .aud-photo img, .mosaic img, .sol-gallery img, .h-why-photo img, .story-photo img {
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.sol-card:hover .sol-media img { transform: scale(1.05); }
+.h-pillar figure, .h-place, .mosaic figure, .sol-gallery figure, .sol-media { overflow: hidden; }
+
+/* ---------- Offset red frame behind feature photos ---------- */
+.h-why-photo, .story-photo { outline: 2px solid var(--red-700); outline-offset: 10px; }
+@media (max-width: 600px) {
+  .h-why-photo, .story-photo { outline-offset: 6px; }
+  .h-hero > .container::before, .page-hero > .container::before { right: 0; width: 176px; height: 88px; }
+  .h-section--tint::before, .section--alt::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-band img, .sol-media img, .h-place img, .h-pillar figure img, .h-aud img, .mosaic img, .sol-gallery img { transition: none; transform: none !important; }
+}
+
+/* ---------- No hover feedback on things that are not clickable ---------- */
+.h-aud li:hover { background: transparent; padding-inline: 0; }
+.aud:hover, .section--alt .aud:hover { background: #fff; }
+.section--navy .aud:hover { background: var(--navy-900); }
+.why-card:hover { transform: none; box-shadow: none; border-color: var(--border); }
+.h-aud li:hover::after { opacity: 1; }
+.values li:hover h3 { color: var(--navy-800); }
+.values li:hover .v-num { color: var(--red-700); }

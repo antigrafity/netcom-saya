@@ -18,7 +18,7 @@ Upload the contents of `dist/` to any static host (Netlify, Vercel, GitHub Pages
 | Company name (one place) | `COMPANY` in `build.py` |
 | Header / footer | `src/partials/` |
 | Page content | `src/pages/*.html` |
-| 8 solution pages | `src/solutions.json` |
+| 7 solution pages | `src/solutions.json` |
 | Job openings | `src/careers.json` (from `Lowongan_V1.1.xlsx`) |
 | Colours, layout | `assets/css/style.css` (brand colours are at the top) |
 | Shared blocks (mega menu, hero dashboard, solution tabs, timeline, CTA) | functions in `build.py` |
