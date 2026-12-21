@@ -84,6 +84,15 @@ ICONS = {
 
 
 ICON_DIR = BASE / "assets" / "img" / "icons"
+
+
+def skip_icon_masters(directory, names):
+    """Keep PNGs in the build only when they are the web asset."""
+    if Path(directory) != ICON_DIR:
+        return []
+    return [name for name in names if name.endswith(".png") and name[:-4] + ".webp" in names]
+
+
 def icon_image(name):
     for ext in ("webp", "png"):
         if (ICON_DIR / f"{name}.{ext}").exists():
@@ -641,7 +650,7 @@ def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir()
-    shutil.copytree(BASE / "assets", DIST / "assets")
+    shutil.copytree(BASE / "assets", DIST / "assets", ignore=skip_icon_masters)
 
     count = 0
     for path in sorted((SRC / "pages").glob("*.html")):

@@ -1,17 +1,24 @@
 # Icon Prompts
 
-All illustrative icons on the site. Generate each one separately: paste the shared style, then the subject.
+All 23 illustrative icons were generated separately with the built-in ImageGen tool. For each icon, use the shared style, the subject from the table and the framing instructions below.
 
 ## Output
 
 - Square, 1024 × 1024 px, **transparent background** (PNG).
 - Save with the exact file name below into `website/assets/img/icons/`.
-- `.webp` or `.png` both work. On the next build, every place that uses that icon switches to the image automatically. Icons without a file keep the current line icon.
+- Each PNG has a 192 × 192 px WebP for the website. When replacing a PNG, update the matching WebP too. The build uses WebP first, falls back to PNG, then uses the line icon if neither file exists.
 - Small UI icons (arrow, plus, check, chevron, menu, close, play, pause) stay as line icons. Do not generate them.
 
 ## Shared Style (paste before every subject)
 
+> Use case: stylized-concept
+> Asset type: one 1024 × 1024 square PNG website icon with real alpha transparency.
+
 > Minimal flat isometric 3D icon of a single object, centered, filling about 80% of the frame, transparent background. Solid flat colors only: deep navy blue #162E54 as the main color, white #FFFFFF and light grey #E6EAF1 for faces and details, one small accent in red #BA1A1A. Clean geometric shapes, crisp edges, soft rounded corners. No gradients, no glow, no neon, no shadows, no reflections, no text, no letters, no logos, no people, no hands. Same camera angle and line weight across the set, consistent with a corporate IT company icon set.
+
+### Framing (paste after every subject)
+
+> Use a three-quarter orthographic view from slightly above, front and right faces visible. Bold, simplified solid forms with navy edges and white upper surfaces, easily legible at 40px. Keep the whole silhouette inside the canvas with clear space on all sides. No tile, base plate, backdrop, decorative elements, numbers, or watermark.
 
 ## 1. Solutions (Home list, menu, Solutions page, solution pages)
 
