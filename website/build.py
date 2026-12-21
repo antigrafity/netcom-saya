@@ -174,27 +174,27 @@ NAV = [
 
 # Content from the draft ("How We Work"). The short label is a summary of each step's text.
 PROCESS = [
-    ("Discover", "Agree on goals",
-     "We learn about your operations, your challenges and what success looks like for you. Together, we agree on clear, measurable goals."),
+    ("Discovery", "Project goals",
+     "We discuss the problem with your team, set specific goals, and agree on how to measure progress."),
     ("Pilot", "Proof of concept",
-     "We run a focused proof of concept at one site, one process or one area, so you can see real results before committing further."),
-    ("Implement", "Full rollout",
-     "Once the pilot proves its value, we roll out the full solution with careful planning to minimize disruption to your daily operations."),
-    ("Enable", "Training & handover",
-     "We train your team, hand over complete documentation and make sure your people are confident running the solution."),
-    ("Support & Improve", "Ongoing",
-     "We provide ongoing support and regular reviews to keep the solution performing and to find new opportunities for improvement."),
+     "We test the proposed change at one site or on a single process. You review the results before deciding whether to expand."),
+    ("Rollout", "Installation",
+     "Once the pilot meets your goals, we schedule the rollout around your team’s work to minimize disruption."),
+    ("Handover", "Team training",
+     "Your team gets hands-on training and complete documentation so they can run the system independently."),
+    ("Support", "Ongoing reviews",
+     "We help resolve issues and regularly review how the system is performing against your goals."),
 ]
 
 AUDIENCE_PHOTOS = ["noc-desk.webp", "plant-pipes.webp", "control-panel-temp.webp", "copier.webp", "meeting-tv-2.webp", "water-meter.webp"]
 
 AUDIENCE = [
-    ("layers", "Multi-site businesses", "that need consistent visibility and control across many locations."),
-    ("wrench", "Equipment-intensive operations", "that want to reduce downtime and maintenance costs."),
-    ("building", "Facility owners and managers", "who want to cut energy costs and simplify building management."),
-    ("file", "Document-heavy teams", "that want to reduce manual work and errors."),
-    ("trending", "Growing companies", "that need modern collaboration tools and scalable IT foundations."),
-    ("leaf", "Businesses with sustainability targets", "that need reliable data to measure and reduce resource consumption."),
+    ("layers", "Businesses with multiple sites", "See what’s happening at each location and manage all sites from one place."),
+    ("wrench", "Equipment maintenance teams", "Spot problems early to reduce downtime and maintenance costs."),
+    ("building", "Building owners and facility managers", "Control building systems from one dashboard and reduce energy costs."),
+    ("file", "Document processing teams", "Extract data from invoices and forms automatically to save time and reduce errors."),
+    ("trending", "Growing companies", "Give new teams the devices, software, and communication tools they need as you expand."),
+    ("leaf", "Businesses with sustainability goals", "Track energy and water use to see where you can reduce consumption."),
 ]
 
 TICKER = ["Generative AI Assistants", "Intelligent Document Processing", "RPA", "LoRaWAN & NB-IoT",
@@ -220,8 +220,8 @@ def build_nav(active, root):
   <ul class="mega-list">{links}</ul>
   <div class="mega-aside">
     <p class="mega-kicker">Not sure where to start?</p>
-    <p>Most projects begin with a short, focused pilot. Tell us your challenge and we will suggest the right first step.</p>
-    <a class="btn btn--primary btn--sm" href="{root}contact.html?solution=not-sure">Talk to our team {icon("arrow")}</a>
+    <p>Tell us about the problem. We’ll suggest where to begin, usually with a short pilot.</p>
+    <a class="btn btn--primary btn--sm" href="{root}contact.html?solution=not-sure">Talk to Our Team {icon("arrow")}</a>
     <a class="mega-all" href="{root}solutions.html">View all solutions {icon("arrow")}</a>
   </div>
 </div></li>''')
@@ -361,9 +361,9 @@ def audience_html():
 
 def next_steps():
     return f'''<ol class="next-steps">
-  <li><span class="ns-icon">{icon("mail")}</span><div><strong>We get back to you</strong><span>Our solutions team replies within one business day.</span></div></li>
-  <li><span class="ns-icon">{icon("compass")}</span><div><strong>Free discovery session</strong><span>We learn about your operations and agree on what success looks like.</span></div></li>
-  <li><span class="ns-icon">{icon("calendar")}</span><div><strong>A realistic plan</strong><span>You get a solution outline with an estimated timeline and budget.</span></div></li>
+  <li><span class="ns-icon">{icon("mail")}</span><div><strong>Initial response</strong><span>Our solutions team will reply within one business day.</span></div></li>
+  <li><span class="ns-icon">{icon("compass")}</span><div><strong>Free discovery session</strong><span>We’ll discuss your current setup and agree on what the project should achieve.</span></div></li>
+  <li><span class="ns-icon">{icon("calendar")}</span><div><strong>Project outline</strong><span>You’ll receive an outline of the work, how long it could take, and what it could cost.</span></div></li>
 </ol>'''
 
 
@@ -388,12 +388,12 @@ def jobs_html(root):
   <summary>
     <span class="job-level">{esc(j["level"])}</span>
     <span class="job-title">{esc(j["title"])}</span>
-    <span class="job-open">View role {icon("chevron", "chev")}</span>
+    <span class="job-open">Role details {icon("chevron", "chev")}</span>
   </summary>
   <div class="job-body">
     <div><h4>Responsibilities</h4><ul>{res}</ul></div>
     <div><h4>Requirements</h4><ul>{req}</ul></div>
-    <div class="job-apply"><a class="btn btn--primary" href="{root}contact.html?position={esc(j["title"])}">Apply for this role {icon("arrow")}</a></div>
+    <div class="job-apply"><a class="btn btn--primary" href="{root}contact.html?position={esc(j["title"])}">Apply for This Role {icon("arrow")}</a></div>
   </div>
 </details>''')
     return f'<div id="job-list">{"".join(out)}</div>'
@@ -404,8 +404,8 @@ def cta(root):
   <div class="cta reveal">
     <div class="cta-copy">
       <p class="eyebrow eyebrow--light">Next step</p>
-      <h2>Have an Idea but Not Sure Where to Start?</h2>
-      <p>Tell us about your operational challenge. In one discovery session, we will help you map out a realistic solution, including an estimated timeline and budget.</p>
+      <h2>Planning a Project?</h2>
+      <p>Tell us what you’re trying to do. In a free discovery session, we’ll recommend a starting point and estimate how long the work could take and what it would cost.</p>
       <div class="btn-row"><a class="btn btn--primary btn--lg" href="{root}contact.html">Request a Free Discovery Session {icon("arrow")}</a></div>
     </div>
     <div class="cta-steps">{next_steps()}</div>
@@ -445,14 +445,14 @@ def h_process():
 def h_audience(root):
     rows = "".join(
         f'<li class="reveal"><figure>{photo(root, AUDIENCE_PHOTOS[i], "")}</figure>'
-        f'<div class="h-aud-text"><span class="h-aud-icon">{icon(ic)}</span><h3>{esc(t)}</h3><p>{esc(d[:1].upper() + d[1:])}</p></div></li>'
+        f'<div class="h-aud-text"><span class="h-aud-icon">{icon(ic)}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>'
         for i, (ic, t, d) in enumerate(AUDIENCE))
     return f'<ul class="h-aud">{rows}</ul>'
 def h_cta(root):
     return (f'<section class="h-cta"><div class="container h-cta-grid"><div class="h-cta-copy">'
             f'<p class="h-kicker h-kicker--light">Next step</p>'
-            f'<h2>Have an Idea but Not Sure Where to Start?</h2>'
-            f'<p>Tell us about your operational challenge. In one discovery session, we will help you map out a realistic solution, including an estimated timeline and budget.</p>'
+            f'<h2>Planning a Project?</h2>'
+            f'<p>Tell us what you’re trying to do. In a free discovery session, we’ll recommend a starting point and estimate how long the work could take and what it would cost.</p>'
             f'<a class="btn btn--primary btn--lg" href="{root}contact.html">Request a Free Discovery Session {icon("arrow")}</a>'
             f'</div><div class="h-cta-steps">{next_steps()}</div></div></section>')
 def render(text, root):
@@ -581,7 +581,7 @@ def solution_page(s, root):
         tiles = "".join(f'<li class="reveal"><span>{icon("check")}</span>{esc(o)}</li>' for o in s["outcomes"])
         outcomes = f'''<section class="sol-block" id="outcomes" aria-labelledby="outcomes-h">
       <p class="eyebrow">{esc(s["outcomesTitle"])}</p>
-      <h2 id="outcomes-h">{"What you can expect" if s["outcomesTitle"] == "Typical Outcomes" else "How we can work together"}</h2>
+      <h2 id="outcomes-h">{"What You Can Expect" if s["outcomesTitle"] == "Typical Outcomes" else "Ways to Work Together"}</h2>
       <ul class="outcome-grid">{tiles}</ul>
     </section>'''
     glance_outcomes = "".join(f"<li>{esc(o)}</li>" for o in s["outcomes"][:3])
@@ -598,7 +598,7 @@ def solution_page(s, root):
       <p class="lead">{esc(s["intro"])}</p>
       <div class="btn-row">
         <a class="btn btn--primary btn--lg" href="{root}contact.html?solution={s["slug"]}">Talk to Our Team {icon("arrow")}</a>
-        <a class="btn btn--ghost btn--lg" href="#offer">See what we offer</a>
+        <a class="btn btn--ghost btn--lg" href="#offer">Explore Services</a>
       </div>
     </div>
     <div class="hero-media hero-media--page">
@@ -606,7 +606,7 @@ def solution_page(s, root):
     <aside class="glance" aria-label="At a glance">
       <p class="glance-title">At a glance</p>
       <div class="glance-row"><span>Services</span><strong>{len(s["offers"])}</strong></div>
-      <div class="glance-row"><span>Typical start</span><strong>Short, focused pilot</strong></div>
+      <div class="glance-row"><span>Typical start</span><strong>Short pilot</strong></div>
       <div class="glance-row"><span>Existing systems</span><strong>Reused where possible</strong></div>
       {glance_extra}
     </aside>
@@ -622,8 +622,8 @@ def solution_page(s, root):
     </aside>
     <div class="sol-main">
       <section class="sol-block" id="offer" aria-labelledby="offer-h">
-        <p class="eyebrow">What we offer</p>
-        <h2 id="offer-h">Services in this solution</h2>
+        <p class="eyebrow">{esc(s["title"])}</p>
+        <h2 id="offer-h">What We Offer</h2>
         <ol class="offer-list">{offers}</ol>
       </section>
       <div class="sol-gallery">
@@ -632,8 +632,8 @@ def solution_page(s, root):
       </div>
       {outcomes}
       <section class="sol-block" aria-labelledby="deliver-h">
-        <p class="eyebrow">How we deliver</p>
-        <h2 id="deliver-h">Start small, prove value, then scale</h2>
+        <p class="eyebrow">How we work</p>
+        <h2 id="deliver-h">Project Stages</h2>
         {process_html()}
       </section>
       <nav class="pager" aria-label="More solutions">

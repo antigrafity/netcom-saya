@@ -3,74 +3,74 @@
     "slug": "ai-intelligent-automation",
     "title": "AI & Intelligent Automation",
     "icon": "bot",
-    "short": "Turn repetitive work into automated workflows and make your company knowledge instantly searchable.",
-    "headline": "Let Your Team Focus on Work That Matters",
-    "intro": "Many hours are lost every week to manual data entry, document handling and repetitive questions. We help you automate these tasks safely and turn your internal knowledge into an assistant that is always available.",
+    "short": "Automate data entry and find answers in your company’s documents.",
+    "headline": "AI Assistants and Document Processing",
+    "intro": "We help you automate data entry and document processing securely. AI assistants can answer routine questions from employees and customers around the clock.",
     "offers": [
       [
         "Internal AI Assistant",
-        "A generative AI assistant that answers questions from your own documents, such as SOPs, policies, product manuals and technical guides. Your data stays in an environment you control."
+        "A generative AI assistant answers staff questions using your policies, standard operating procedures (SOPs), product manuals, and technical guides. Your data stays in an environment you control."
       ],
       [
         "Customer Service Chatbots",
-        "Conversational assistants for your website, WhatsApp and apps, with smooth handover to a human agent when needed."
+        "Answer customer questions on your website, on WhatsApp, and in your apps. A customer service agent can take over the conversation when needed."
       ],
       [
         "Intelligent Document Processing",
-        "Automatically extract data from invoices, purchase orders, delivery notes and forms, and send it straight into your business systems."
+        "Extract details from invoices, purchase orders, delivery notes, and forms, then send the data directly to your business systems."
       ],
       [
         "Robotic Process Automation (RPA)",
-        "Software robots that handle routine tasks such as data entry, reconciliation and report generation across applications."
+        "Use software bots to enter data, reconcile records, and generate reports across applications."
       ],
       [
         "AI Readiness Assessment",
-        "A structured review of your processes and data to identify where AI can deliver real value first."
+        "We review your processes and data to identify where AI is likely to be most useful and which projects to tackle first."
       ]
     ],
     "outcomesTitle": "Typical Outcomes",
     "outcomes": [
       "Faster document processing",
-      "Fewer manual errors",
+      "Fewer data entry errors",
       "Round-the-clock customer support",
-      "Quicker access to internal knowledge"
+      "Faster answers to internal questions"
     ]
   },
   {
     "slug": "iot-smart-monitoring",
     "title": "IoT & Smart Monitoring",
     "icon": "activity",
-    "short": "See the real-time condition of equipment, energy use and environments, and act before issues arise.",
-    "headline": "Know What Is Happening, as It Happens",
-    "intro": "Connected sensors give you continuous visibility into equipment health, energy consumption and environmental conditions, so you can move from reacting to problems to preventing them.",
+    "short": "Track equipment, energy use, and site conditions in real time to catch problems early.",
+    "headline": "Real-Time Equipment Monitoring",
+    "intro": "Sensors track equipment performance, energy use, and conditions such as temperature and humidity. Your team can spot changes early and schedule maintenance before equipment fails.",
     "offers": [
       [
         "Sensor Deployment",
-        "Temperature, humidity, vibration, energy, water and air quality monitoring."
+        "We install sensors to track temperature, humidity, vibration, and air quality, as well as energy and water use."
       ],
       [
         "IoT Connectivity",
-        "The right network for each site, including Wi-Fi, LoRaWAN, NB-IoT and cellular."
+        "We choose the right connection for each site, whether that’s Wi-Fi, LoRaWAN, NB-IoT, or another cellular network."
       ],
       [
         "Equipment Integration & Retrofit",
-        "Connect existing machines and controllers to a monitoring platform without replacing them."
+        "Connect the machines and controllers you already use to a monitoring platform without replacing them."
       ],
       [
         "Predictive Maintenance",
-        "Spot early warning signs of equipment failure and schedule maintenance before breakdowns happen."
+        "Identify early signs of equipment failure and schedule maintenance before a breakdown."
       ],
       [
         "Energy & Utility Monitoring",
-        "Track electricity, water and fuel use by site, floor or machine, and identify savings."
+        "Compare electricity, water, and fuel use by site, floor, or machine to find opportunities to save."
       ],
       [
         "Cold Chain Monitoring",
-        "Continuous temperature tracking with instant alerts for refrigerated storage."
+        "Track cold storage temperatures around the clock and receive an alert as soon as they go out of range."
       ],
       [
         "Monitoring Dashboards & Alerts",
-        "One clear view of all your sites, with notifications via email, app or WhatsApp."
+        "View all your sites on one dashboard and receive alerts by email, through an app, or on WhatsApp."
       ]
     ],
     "outcomesTitle": "Typical Outcomes",
@@ -78,46 +78,46 @@
       "Less unplanned downtime",
       "Lower energy costs",
       "Better compliance with quality standards",
-      "Data-driven maintenance planning"
+      "Maintenance plans based on equipment data"
     ]
   },
   {
     "slug": "smart-building-systems",
     "title": "Smart Building Systems",
     "icon": "building",
-    "short": "Make your facilities more comfortable, energy-efficient and easier to manage.",
-    "headline": "Buildings That Run Smarter and Cost Less",
-    "intro": "Heating, cooling and lighting are among the largest operating costs of any facility. We help you control them intelligently and manage your building from a single platform.",
+    "short": "Control lighting and cooling to reduce energy use and keep occupants comfortable.",
+    "headline": "Centralized Building Controls",
+    "intro": "Manage heating, cooling, and lighting from one platform. Automatic adjustments based on room occupancy help reduce energy costs while keeping people comfortable.",
     "offers": [
       [
         "Building Management Systems (BMS)",
-        "Centralized control of HVAC, lighting, pumps and other building equipment."
+        "Control heating, ventilation, air conditioning (HVAC), lighting, pumps, and other equipment from one place."
       ],
       [
         "Smart Lighting & Climate Control",
-        "Occupancy- and schedule-based automation that reduces waste without compromising comfort."
+        "Adjust lighting and temperature automatically based on schedules and room occupancy to save energy while keeping people comfortable."
       ],
       [
         "Structured Cabling",
-        "Certified copper and fiber cabling designed for today's needs and tomorrow's growth."
+        "We install certified copper and fiber cabling to meet current needs and allow for future growth."
       ],
       [
         "Fire Alarm & Public Address Systems",
-        "Reliable life-safety and communication systems, integrated with building operations."
+        "Integrate reliable fire alarms and public address systems with your building’s other systems."
       ],
       [
         "Meeting Room & Space Booking",
-        "Smart room booking and occupancy insights to make better use of your space."
+        "Employees can reserve rooms, and facilities teams can use occupancy data to see which spaces are in demand."
       ],
       [
         "Integrated Facility Dashboard",
-        "A single view of energy, equipment status and maintenance across your building."
+        "Track energy use, equipment status, and maintenance across your building on one dashboard."
       ]
     ],
     "outcomesTitle": "Typical Outcomes",
     "outcomes": [
-      "Reduced energy consumption",
-      "Improved occupant comfort",
+      "Lower energy use",
+      "Greater comfort for occupants",
       "Simpler facility management",
       "Support for green building goals"
     ]
@@ -126,118 +126,118 @@
     "slug": "data-center-critical-power",
     "title": "Data Center Facilities & Critical Power",
     "icon": "server",
-    "short": "Keep the physical foundation behind your IT reliable, efficient and always on.",
-    "headline": "The Foundation Your IT Depends On",
-    "intro": "Servers are only as reliable as the power, cooling and environment that support them. We design, build and maintain the physical infrastructure that keeps your systems running.",
+    "short": "Protect servers from power interruptions and overheating.",
+    "headline": "Data Center Power and Cooling",
+    "intro": "We design, build, and maintain server rooms and data centers. Our work covers backup power, cooling, fire protection, and environmental monitoring.",
     "offers": [
       [
-        "Server Room & Micro Data Center Design and Build",
-        "From a single rack to a modular data center."
+        "Server Rooms & Micro Data Centers",
+        "We design and build facilities ranging from a single server rack to a modular data center."
       ],
       [
         "Critical Power",
-        "UPS systems, power distribution units, generator integration and automatic transfer switches."
+        "We install uninterruptible power supplies (UPS), power distribution units, and automatic transfer switches. We also connect backup generators to your power system."
       ],
       [
         "Precision Cooling",
-        "Cooling systems and hot/cold aisle containment designed for efficiency."
+        "We design efficient cooling systems and use hot or cold aisle containment to separate warm and cool air."
       ],
       [
         "Fire Suppression & Environmental Protection",
-        "Clean-agent fire suppression, raised flooring and proper grounding."
+        "We protect your equipment with clean-agent fire suppression, raised floors, and proper electrical grounding."
       ],
       [
         "Data Center Infrastructure Management (DCIM)",
-        "Real-time monitoring of power, temperature and rack capacity."
+        "Monitor power use, temperature, and available rack capacity in real time."
       ],
       [
-        "Health Check & Efficiency Audit",
-        "An assessment of your existing facility's reliability, risks and energy efficiency (PUE)."
+        "Facility Health Check & Efficiency Audit",
+        "We assess your facility’s reliability and operational risks. We also measure energy efficiency using power usage effectiveness (PUE)."
       ]
     ],
     "outcomesTitle": "Typical Outcomes",
     "outcomes": [
       "Higher uptime",
-      "Lower cooling and power costs",
-      "Clear visibility of capacity for future growth"
+      "Lower power and cooling costs",
+      "Better capacity planning"
     ]
   },
   {
     "slug": "modern-workplace-collaboration",
     "title": "Modern Workplace & Collaboration",
     "icon": "video",
-    "short": "Hybrid meeting rooms and unified communications that simply work.",
-    "headline": "Collaboration Without Friction",
-    "intro": "Hybrid work is here to stay. We create meeting spaces and communication systems that let your people connect clearly, whether they are in the room or across the country.",
+    "short": "Set up hybrid meeting rooms and manage calls and messages across locations.",
+    "headline": "Meeting Rooms and Business Phone Systems",
+    "intro": "We equip meeting rooms for video calls and set up phone and messaging systems for office staff, remote teams, and customer service agents.",
     "offers": [
       [
         "Hybrid Meeting Rooms",
-        "Cameras, audio and interactive displays ready for Microsoft Teams, Zoom and Google Meet, with one-touch join."
+        "We equip rooms with cameras, audio systems, and interactive displays so teams can join Microsoft Teams, Zoom, or Google Meet calls with one touch."
       ],
       [
         "Auditorium & Training Room Systems",
-        "Professional audio-visual setups for presentations, town halls and events."
+        "We equip auditoriums and training rooms with professional audiovisual systems for presentations, town halls, and events."
       ],
       [
         "IP Telephony & Cloud PBX",
-        "Modern business phone systems that work across offices and mobile devices."
+        "Use one business phone system across your offices and mobile devices."
       ],
       [
         "Omnichannel Contact Center",
-        "Phone, WhatsApp, email and social media conversations managed in one place."
+        "Manage customer conversations by phone, WhatsApp, email, and social media in one place."
       ],
       [
         "Digital Signage",
-        "Centrally managed screens for internal communications, reception areas and showrooms."
+        "Manage screens centrally for staff announcements, reception areas, and showrooms."
       ]
     ],
     "outcomesTitle": "Typical Outcomes",
     "outcomes": [
-      "Better meeting experiences",
-      "Faster customer response times",
-      "Simpler communication management"
+      "Clearer audio and video in meetings",
+      "Faster responses to customers",
+      "Easier management of calls and messages"
     ]
   },
   {
     "slug": "custom-software-devops",
     "title": "Custom Software & DevOps",
     "icon": "code",
-    "short": "Applications built around how your business actually operates.",
-    "headline": "Software That Fits the Way You Work",
-    "intro": "When off-the-shelf applications don't match your processes, we build solutions that do, and we help you deliver software faster and more reliably.",
+    "short": "Develop custom applications and automate software releases.",
+    "headline": "Custom Web and Mobile Applications",
+    "intro": "We build applications for tasks that standard software doesn’t handle well. We also help developers automate software delivery so they can release updates faster and more reliably.",
     "offers": [
       [
         "Web & Mobile Application Development",
-        "Custom applications for Android, iOS and the web."
+        "We build custom applications for the web, Android, and iOS."
       ],
       [
         "Customer & Partner Portals",
-        "Self-service platforms that make it easier for customers and suppliers to work with you."
+        "We build self-service portals where customers and suppliers can access information and request services directly."
       ],
       [
         "Field Service Applications",
-        "Mobile apps for field teams that keep working without an internet connection."
+        "We build mobile apps that field teams can use even without an internet connection."
       ],
       [
         "API & System Integration",
-        "Connect older systems with newer ones so data flows where it is needed."
+        "Use APIs to connect existing systems with newer applications so they can share data."
       ],
       [
-        "DevOps & Cloud-Native Enablement",
-        "CI/CD pipelines, containerization and infrastructure as code."
+        "DevOps & Cloud-Native Tools",
+        "We set up CI/CD pipelines, package applications in containers, and manage infrastructure as code."
       ],
       [
         "Application Modernization",
-        "A step-by-step approach to modernizing legacy applications without disrupting the business."
+        "We update legacy applications in stages so your business can continue operating without disruption."
       ],
       [
         "UI/UX Design",
-        "User research and interface design focused on ease of use."
+        "We study how people use your software and design screens that make common tasks easier to complete."
       ]
     ],
     "outcomesTitle": "Engagement Models",
     "outcomes": [
-      "Fixed-scope projects",
+      "Projects with a fixed scope",
       "Dedicated development teams",
       "Sprint-based retainers"
     ]
@@ -246,37 +246,37 @@
     "slug": "it-procurement-asset-lifecycle",
     "title": "IT Procurement & Asset Lifecycle",
     "icon": "laptop",
-    "short": "One partner for sourcing, deploying, tracking and retiring your IT devices.",
-    "headline": "From Purchase Order to Responsible Retirement",
-    "intro": "Managing hundreds of devices across locations takes time and money. We simplify the entire lifecycle, from sourcing and setup to tracking and secure disposal.",
+    "short": "Work with one partner to source, deploy, track, and retire your IT devices.",
+    "headline": "IT Procurement and Asset Management",
+    "intro": "We help you manage hundreds of devices across multiple sites, from purchasing and setup to inventory tracking and secure disposal.",
     "offers": [
       [
         "IT Procurement",
-        "Laptops, desktops, network devices, peripherals and software licenses from trusted brands."
+        "We source laptops, desktops, networking equipment, peripherals, and software licenses from trusted brands."
       ],
       [
         "Device-as-a-Service",
-        "Rent devices on a monthly plan with scheduled refresh cycles, with no large upfront cost."
+        "Rent devices for a monthly fee and replace them on a set schedule without a large upfront investment."
       ],
       [
         "Staging & Deployment",
-        "Devices arrive pre-configured, labeled and ready to use from day one."
+        "We configure and label each device before delivery so it’s ready to use when it arrives."
       ],
       [
         "IT Asset Management",
-        "Track every device from deployment to retirement, including location, user and warranty status."
+        "Track each device’s location, assigned user, and warranty status from deployment through retirement."
       ],
       [
         "Secure Data Wiping & Certified Disposal",
-        "Environmentally responsible disposal with certified data destruction."
+        "We arrange secure data wiping, certified data destruction, and environmentally responsible equipment disposal."
       ]
     ],
     "outcomesTitle": "Typical Outcomes",
     "outcomes": [
       "Faster onboarding for new employees",
-      "Predictable IT spending",
-      "Complete visibility of your IT assets",
-      "Responsible end-of-life handling"
+      "More predictable IT spending",
+      "A complete inventory of your IT assets",
+      "Responsible disposal of retired devices"
     ]
   }
 ]

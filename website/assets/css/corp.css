@@ -206,8 +206,7 @@ span.nowrap { display: inline !important; width: auto !important; height: auto !
 .gallery-band { gap: 10px; padding: 10px; background: #fff; }
 .gallery-band figure { border-radius: 16px; }
 .section--dark + .gallery-band, .gallery-band:has(+ .section--dark) { background: #fff; }
-.gallery-band img, .sol-media > img, .h-place img, .h-pillar figure img, .h-aud figure img, .aud-photo img, .mosaic img, .sol-gallery img, .h-why-photo img, .story-photo img {
-  transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.sol-media > img { transition: transform .5s ease; }
 .sol-card:hover .sol-media > img { transform: scale(1.05); }
 .h-pillar figure, .h-place, .mosaic figure, .sol-gallery figure, .sol-media { overflow: hidden; }
 
@@ -240,5 +239,95 @@ span.nowrap { display: inline !important; width: auto !important; height: auto !
 @media (max-width: 980px) { .h-orn { opacity: .7; } }
 
 /* ---------- Inner page heroes: same circuit ornament as Home, as a background layer ---------- */
-.page-hero { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 720' preserveAspectRatio='xMidYMid slice'%3E %3Cg stroke='rgba(255,255,255,.13)' stroke-width='1.5' fill='none' stroke-linejoin='round'%3E%3Cpath d='M0 130H54l30 30v130'/%3E%3Cpath d='M0 162H32l22 22v44'/%3E %3Cpath d='M752 0v80l-24 24v56'/%3E %3Cpath d='M0 640H70l40-40h150'/%3E%3Cpath d='M0 672H180l34 34v14'/%3E %3Cpath d='M1440 600H1380l-36 36v84'/%3E%3Cpath d='M1440 632H1404l-20 20v68'/%3E %3Cpath d='M760 720v-50l30-30h90'/%3E%3C/g%3E %3Cg fill='%23162E54' stroke='rgba(255,255,255,.32)' stroke-width='1.5'%3E%3Ccircle cx='84' cy='290' r='5'/%3E%3Ccircle cx='54' cy='228' r='4'/%3E%3Ccircle cx='728' cy='160' r='5'/%3E%3Ccircle cx='260' cy='600' r='5'/%3E%3Ccircle cx='880' cy='640' r='5'/%3E%3C/g%3E %3Cg fill='%23E81C1C'%3E%3Ccircle cx='1344' cy='636' r='5'/%3E%3C/g%3E %3Cg stroke='rgba(255,255,255,.35)' stroke-width='1.5' stroke-linecap='round' fill='none'%3E%3Cpath d='M700 62v16M692 70h16'/%3E%3Cpath d='M1396 430v16M1388 438h16'/%3E%3Cpath d='M40 450v16M32 458h16'/%3E%3C/g%3E %3C/svg%3E"); background-size: cover; background-position: center; background-repeat: no-repeat; }
-@media (max-width: 980px) { .page-hero { background-size: 1440px auto; background-position: left top; } }
+:root { --page-hero-orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 720' preserveAspectRatio='xMidYMid slice'%3E %3Cg stroke='rgba(255,255,255,.13)' stroke-width='1.5' fill='none' stroke-linejoin='round'%3E%3Cpath d='M0 130H54l30 30v130'/%3E%3Cpath d='M0 162H32l22 22v44'/%3E %3Cpath d='M752 0v80l-24 24v56'/%3E %3Cpath d='M0 640H70l40-40h150'/%3E%3Cpath d='M0 672H180l34 34v14'/%3E %3Cpath d='M1440 600H1380l-36 36v84'/%3E%3Cpath d='M1440 632H1404l-20 20v68'/%3E %3Cpath d='M760 720v-50l30-30h90'/%3E%3C/g%3E %3Cg fill='%23162E54' stroke='rgba(255,255,255,.32)' stroke-width='1.5'%3E%3Ccircle cx='84' cy='290' r='5'/%3E%3Ccircle cx='54' cy='228' r='4'/%3E%3Ccircle cx='728' cy='160' r='5'/%3E%3Ccircle cx='260' cy='600' r='5'/%3E%3Ccircle cx='880' cy='640' r='5'/%3E%3C/g%3E %3Cg fill='%23E81C1C'%3E%3Ccircle cx='1344' cy='636' r='5'/%3E%3C/g%3E  %3Cg stroke='rgba(255,255,255,.35)' stroke-width='1.5' stroke-linecap='round' fill='none'%3E%3Cpath d='M700 62v16M692 70h16'/%3E%3Cpath d='M1396 430v16M1388 438h16'/%3E%3Cpath d='M40 450v16M32 458h16'/%3E%3C/g%3E%3Cg stroke='rgba(255,255,255,.13)' stroke-width='1.5' fill='none' stroke-linejoin='round'%3E%3Cpath d='M1440 70H1300l-30 30H1120'/%3E%3Cpath d='M1440 100H1330l-20 20v40'/%3E%3C/g%3E%3Cg fill='%23162E54' stroke='rgba(255,255,255,.32)' stroke-width='1.5'%3E%3Ccircle cx='1120' cy='100' r='5'/%3E%3Ccircle cx='1310' cy='160' r='4'/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* ---------- Calmer backgrounds: ornaments only in heroes, plain solid sections elsewhere ---------- */
+.h-section--navy::after, .h-section--dark::after, .section--dark::after, .section--navy::after, .h-cta::after, .site-footer::after,
+.h-section--tint::after, .section--alt::after, .h-section--tint::before, .section--alt::before { display: none; }
+.h-hero > .container::before, .page-hero > .container::before { opacity: .6; }
+.h-orn { opacity: .75; }
+.h-orn-plus { display: none; }
+
+/* ---------- Process as a connected diagram: one track, a node per step ---------- */
+.h-steps, .timeline:not(.sol-main .timeline) { position: relative; }
+.h-steps li::before, .timeline:not(.sol-main .timeline) .tl-step::before { transform-origin: left center; }
+.h-steps li::after, .timeline:not(.sol-main .timeline) .tl-step::after {
+  content: ""; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box;
+  background: var(--navy-950); border: 2px solid rgba(255, 255, 255, .75); }
+.h-steps li + li::after, .timeline:not(.sol-main .timeline) .tl-step + .tl-step::after { left: -7px; }
+.h-steps li:nth-child(2)::after, .timeline:not(.sol-main .timeline) .tl-step:nth-child(2)::after { background: var(--red-500); border-color: var(--red-500); }
+.section--alt .timeline .tl-step::after, .section:not(.section--dark):not(.section--navy) .timeline:not(.sol-main .timeline) .tl-step::after { background: #fff; border-color: var(--navy-800); }
+.section:not(.section--dark):not(.section--navy) .timeline:not(.sol-main .timeline) .tl-step:nth-child(2)::after { background: var(--red-700); border-color: var(--red-700); }
+/* Small chevron between steps on the track */
+.h-steps li + li .h-step-num::before {
+  content: ""; position: absolute; top: -6px; left: -30px; width: 8px; height: 8px; border-top: 2px solid rgba(255, 255, 255, .45); border-right: 2px solid rgba(255, 255, 255, .45); transform: rotate(45deg); }
+.h-steps li { position: relative; }
+@media (max-width: 1100px) {
+  .h-steps li + li::after, .timeline:not(.sol-main .timeline) .tl-step + .tl-step::after { left: 0; }
+  .h-steps li + li .h-step-num::before { display: none; }
+}
+
+/* ---------- Bigger image icons where they carry the section ---------- */
+.h-why-icon:has(> .icon-img) { width: 76px; height: 76px; margin-bottom: 20px; }
+.h-aud-icon:has(> .icon-img) { width: 60px; height: 60px; }
+.aud-icon:has(> .icon-img) { width: 56px; height: 56px; }
+.diff-list li > span:has(> .icon-img) { width: 48px; height: 48px; }
+
+/* ---------- Scroll motion: drawn kicker rules, staggered columns, photo curtain, drawn process track ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .h-kicker.m-in::before, .js .eyebrow.m-in::before { transform: scaleX(0); transform-origin: left center; transition: transform .4s ease-out .1s; }
+  .js .h-kicker.m-in.is-visible::before, .js .eyebrow.m-in.is-visible::before { transform: scaleX(1); }
+  .js .h-steps.m-in li::before, .js .timeline.m-in .tl-step::before { transform: scaleX(0); transition: transform .25s linear; }
+  .js .h-steps.m-in.is-visible li::before, .js .timeline.m-in.is-visible .tl-step::before { transform: scaleX(1); }
+  .js .h-steps.m-in li::after, .js .timeline.m-in .tl-step::after { transform: scale(0); transition: transform .2s ease-out; }
+  .js .h-steps.m-in.is-visible li::after, .js .timeline.m-in.is-visible .tl-step::after { transform: scale(1); }
+  .h-steps li:nth-child(2)::before, .h-steps li:nth-child(2)::after, .tl-step:nth-child(2)::before, .tl-step:nth-child(2)::after { transition-delay: .2s; }
+  .h-steps li:nth-child(3)::before, .h-steps li:nth-child(3)::after, .tl-step:nth-child(3)::before, .tl-step:nth-child(3)::after { transition-delay: .4s; }
+  .h-steps li:nth-child(4)::before, .h-steps li:nth-child(4)::after, .tl-step:nth-child(4)::before, .tl-step:nth-child(4)::after { transition-delay: .6s; }
+  .h-steps li:nth-child(5)::before, .h-steps li:nth-child(5)::after, .tl-step:nth-child(5)::before, .tl-step:nth-child(5)::after { transition-delay: .8s; }
+  /* Staggered columns */
+  .js .h-pillars > .reveal:nth-child(2), .js .h-steps > .reveal:nth-child(2), .js .h-why-grid > .reveal:nth-child(2), .js .timeline > .reveal:nth-child(2), .js .h-places > .reveal:nth-child(2), .js .h-aud > .reveal:nth-child(2) { transition-delay: .05s; }
+  .js .h-pillars > .reveal:nth-child(3), .js .h-steps > .reveal:nth-child(3), .js .h-why-grid > .reveal:nth-child(3), .js .timeline > .reveal:nth-child(3), .js .h-places > .reveal:nth-child(3), .js .h-aud > .reveal:nth-child(3) { transition-delay: .10s; }
+  .js .h-steps > .reveal:nth-child(4), .js .h-why-grid > .reveal:nth-child(4), .js .timeline > .reveal:nth-child(4), .js .h-places > .reveal:nth-child(4), .js .h-aud > .reveal:nth-child(4) { transition-delay: .15s; }
+  .js .h-steps > .reveal:nth-child(5), .js .timeline > .reveal:nth-child(5), .js .h-places > .reveal:nth-child(5), .js .h-aud > .reveal:nth-child(5) { transition-delay: .20s; }
+}
+
+/* ---------- Hero backgrounds, fuller: faint blueprint grid + stronger circuit traces (heroes only) ---------- */
+:root { --hero-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1'/%3E%3C/svg%3E"); }
+.h-hero { background-image: var(--hero-grid); background-size: 56px 100px; }
+.page-hero { background-image: var(--page-hero-orn), var(--hero-grid); background-size: cover, 56px 100px; background-repeat: no-repeat, repeat; background-position: center, 0 0; }
+.h-orn { opacity: 1; }
+.h-orn-plus { display: inline; }
+.h-orn-extra-nodes circle { fill: var(--navy-800); stroke: rgba(255, 255, 255, .32); stroke-width: 1.5; }
+.h-hero > .container::before, .page-hero > .container::before { opacity: 1; }
+@media (max-width: 980px) { .page-hero { background-size: 1440px auto, 56px 100px; background-position: left top, 0 0; } }
+@media (max-width: 1279px) { .h-orn-plus { display: none; } }
+
+/* ---------- Section backgrounds, fuller: blueprint grid + corner circuit traces on navy, dark and tinted sections ---------- */
+:root { --sec-dark-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='220' viewBox='0 0 420 220'%3E %3Cg fill='none' stroke='rgba(255,255,255,.13)' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M420 40H300l-30 30H150'/%3E%3Cpath d='M420 72H330l-24 24v70'/%3E%3Cpath d='M420 104H360l-16 16v28'/%3E%3C/g%3E %3Cg fill='%23162E54' stroke='rgba(255,255,255,.32)' stroke-width='1.5'%3E%3Ccircle cx='150' cy='70' r='5'/%3E%3Ccircle cx='306' cy='166' r='4.5'/%3E%3Ccircle cx='344' cy='148' r='4'/%3E%3C/g%3E %3Ccircle cx='270' cy='70' r='4' fill='%23E81C1C'/%3E %3Cpath d='M210 140v14M203 147h14' stroke='rgba(255,255,255,.35)' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); --sec-dark-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='200' viewBox='0 0 360 200'%3E %3Cg fill='none' stroke='rgba(255,255,255,.13)' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M0 150H90l30-30h110'/%3E%3Cpath d='M0 180H140l20 20'/%3E%3Cpath d='M40 0v40l20 20v40'/%3E%3C/g%3E %3Cg fill='%23162E54' stroke='rgba(255,255,255,.32)' stroke-width='1.5'%3E%3Ccircle cx='230' cy='120' r='5'/%3E%3Ccircle cx='60' cy='100' r='4'/%3E%3C/g%3E%3C/svg%3E"); --sec-light-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='220' viewBox='0 0 420 220'%3E %3Cg fill='none' stroke='rgba(22,46,84,.14)' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M420 40H300l-30 30H150'/%3E%3Cpath d='M420 72H330l-24 24v70'/%3E%3Cpath d='M420 104H360l-16 16v28'/%3E%3C/g%3E %3Cg fill='%23E8EDF5' stroke='rgba(22,46,84,.4)' stroke-width='1.5'%3E%3Ccircle cx='150' cy='70' r='5'/%3E%3Ccircle cx='306' cy='166' r='4.5'/%3E%3Ccircle cx='344' cy='148' r='4'/%3E%3C/g%3E %3Ccircle cx='270' cy='70' r='4' fill='%23BA1A1A'/%3E %3Cpath d='M210 140v14M203 147h14' stroke='rgba(22,46,84,.4)' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); --sec-light-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='200' viewBox='0 0 360 200'%3E %3Cg fill='none' stroke='rgba(22,46,84,.14)' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M0 150H90l30-30h110'/%3E%3Cpath d='M0 180H140l20 20'/%3E%3Cpath d='M40 0v40l20 20v40'/%3E%3C/g%3E %3Cg fill='%23E8EDF5' stroke='rgba(22,46,84,.4)' stroke-width='1.5'%3E%3Ccircle cx='230' cy='120' r='5'/%3E%3Ccircle cx='60' cy='100' r='4'/%3E%3C/g%3E%3C/svg%3E"); --grid-navy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23162E54' stroke-opacity='.075' stroke-width='1'/%3E%3C/svg%3E"); }
+.h-section--navy, .h-section--dark, .section--dark, .section--navy, .h-cta, .site-footer {
+  background-image: var(--sec-dark-tr), var(--sec-dark-bl), var(--hero-grid);
+  background-repeat: no-repeat, no-repeat, repeat; background-position: right top, left bottom, 0 0; background-size: 420px 220px, 360px 200px, 56px 100px; }
+.h-section--tint, .section--alt {
+  background-image: var(--sec-light-tr), var(--sec-light-bl), var(--grid-navy);
+  background-repeat: no-repeat, no-repeat, repeat; background-position: right top, left bottom, 0 0; background-size: 420px 220px, 360px 200px, 56px 100px; }
+/* Alternate corners so neighbouring sections don't mirror each other */
+.h-section--dark, .section--dark, .site-footer { background-position: right bottom, left top, 0 0; }
+.site-footer { background-image: var(--sec-dark-bl), var(--hero-grid); background-position: right bottom, 0 0; background-size: 360px 200px, 56px 100px; background-repeat: no-repeat, repeat; }
+@media (max-width: 760px) {
+  .h-section--navy, .h-section--dark, .section--dark, .section--navy, .h-cta, .h-section--tint, .section--alt { background-size: 280px auto, 240px auto, 42px 75px; }
+}
+/* Tinted sections: traces bottom-right / top-left so they clear the heading rules */
+.h-section--tint, .section--alt { background-position: right bottom, left top, 0 0; }
+.h-section--tint { background-image: var(--sec-light-bl), var(--grid-navy); background-position: left bottom, 0 0; background-size: 360px 200px, 56px 100px; background-repeat: no-repeat, repeat; }
+/* White sections: grid only, fainter */
+.h-section--light, .section:not(.section--alt):not(.section--dark):not(.section--navy) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23162E54' stroke-opacity='.045' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 56px 100px; }
+/* Keep corner traces inside the section padding so they never sit under text */
+.h-section--navy, .h-section--dark, .section--dark, .section--navy, .h-cta, .section--alt { background-size: 230px auto, 220px auto, 56px 100px; }
+.h-section--tint, .site-footer { background-size: 220px auto, 56px 100px; }
+@media (max-width: 760px) {
+  .h-section--navy, .h-section--dark, .section--dark, .section--navy, .h-cta, .section--alt { background-size: 150px auto, 140px auto, 42px 75px; }
+  .h-section--tint, .site-footer { background-size: 140px auto, 42px 75px; }
+}

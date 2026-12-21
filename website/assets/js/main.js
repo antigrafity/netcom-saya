@@ -118,8 +118,11 @@
     });
   });
 
-  /* Reveal on scroll */
-  var revealEls = document.querySelectorAll(".reveal");
+  /* Reveal on scroll. Kickers, photo bands and process tracks get their own motion class (CSS only animates when motion is allowed). */
+  document.querySelectorAll(".h-kicker, .eyebrow, .h-steps, .timeline").forEach(function (el) {
+    el.classList.add("m-in");
+  });
+  var revealEls = document.querySelectorAll(".reveal, .m-in");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
@@ -140,7 +143,11 @@
     }
     var position = params.get("position");
     var msg = form.querySelector("#message");
-    if (position && msg && !msg.value) msg.value = "I would like to apply for: " + position.slice(0, 120) + "\n\n";
+    if (position && msg && !msg.value) {
+      msg.value = position === "General application"
+        ? "I would like to submit a general application.\n\n"
+        : "I would like to apply for the " + position.slice(0, 120) + " position.\n\n";
+    }
 
     var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     var phoneRe = /^[+()\d\s-]{8,20}$/;
@@ -181,7 +188,7 @@
       // Set data-endpoint on the <form> (e.g. a Formspree URL or your own API) to enable sending.
       var endpoint = form.getAttribute("data-endpoint");
       if (!endpoint) {
-        showStatus("info", "Thank you. The form is not connected to a server yet, so your message was not sent. (Developer note: set data-endpoint on #contact-form.)");
+        showStatus("info", "Your message was not sent. This form is currently unavailable. Please copy your message and try again later.");
         return;
       }
       var btn = form.querySelector('button[type="submit"]');
@@ -192,9 +199,9 @@
         .then(function (res) {
           if (!res.ok) throw new Error(res.status);
           form.reset();
-          showStatus("ok", "Thank you. Your message has been sent. Our solutions team will get back to you within one business day.");
+          showStatus("ok", "Thank you for your message. Our solutions team will respond within one business day.");
         })
-        .catch(function () { showStatus("error", "Sorry, something went wrong while sending your message. Please try again in a moment."); })
+        .catch(function () { showStatus("error", "We couldn’t send your message. Please try again in a moment."); })
         .finally(function () { btn.disabled = false; btn.textContent = label; });
     });
   }
