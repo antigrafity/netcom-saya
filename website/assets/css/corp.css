@@ -173,10 +173,6 @@ span.nowrap { display: inline !important; width: auto !important; height: auto !
   .cta { box-shadow: inset 0 5px 0 var(--red-700); }
 }
 
-/* Solutions grid with seven cards: the last card spans the full row */
-.sol-card:last-child { grid-column: 1 / -1; }
-.sol-card:last-child .sol-media > img { aspect-ratio: 21 / 7; }
-@media (max-width: 600px) { .sol-card:last-child .sol-media > img { aspect-ratio: 16 / 10; } }
 
 /* ---------- Texture layer: dot grid + logo swoosh, solid fills only (no gradients, no glow) ---------- */
 :root {
@@ -331,3 +327,16 @@ span.nowrap { display: inline !important; width: auto !important; height: auto !
   .h-section--navy, .h-section--dark, .section--dark, .section--navy, .h-cta, .section--alt { background-size: 150px auto, 140px auto, 42px 75px; }
   .h-section--tint, .site-footer { background-size: 140px auto, 42px 75px; }
 }
+/* Solutions grid with seven cards: the last card spans the full row */
+.sol-card:nth-child(7):last-child { grid-column: 1 / -1; }
+.sol-card:nth-child(7):last-child .sol-media > img { aspect-ratio: 21 / 7; }
+@media (max-width: 600px) { .sol-card:nth-child(7):last-child .sol-media > img { aspect-ratio: 16 / 10; } }
+/* Why grid with three items: the third spans both columns */
+.h-why-grid article:nth-child(3):last-child { grid-column: 1 / -1; border-left: 0; padding-left: 0; }
+/* Home process: Pilot is step 3, so the red highlight moves there */
+.h-steps li:nth-child(2)::before { background: rgba(255, 255, 255, .5); height: 3px; top: -2px; }
+.h-steps li:nth-child(2) .h-step-num { color: #fff; }
+.h-steps li:nth-child(2)::after { background: var(--navy-950); border-color: rgba(255, 255, 255, .75); }
+.h-steps li:nth-child(3)::before { background: var(--red-500); height: 5px; top: -3px; }
+.h-steps li:nth-child(3) .h-step-num { color: #ff5a5a; }
+.h-steps li:nth-child(3)::after { background: var(--red-500); border-color: var(--red-500); }

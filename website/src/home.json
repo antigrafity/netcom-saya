@@ -1,0 +1,98 @@
+{
+  "solutions": {
+    "ai-intelligent-automation": {
+      "headline": "AI Assistants and Document Processing",
+      "intro": "AI assistants answer employee questions using your policies and manuals. Document processing software extracts data from invoices and purchase orders for your accounting team."
+    },
+    "iot-smart-monitoring": {
+      "headline": "Monitor Equipment Across Sites",
+      "intro": "Track temperature, vibration, and energy use on a single dashboard. Receive alerts by email, through an app, or on WhatsApp when readings fall outside the limits you set."
+    },
+    "smart-building-systems": {
+      "headline": "Lighting, Cooling, and Building Controls",
+      "intro": "Set lighting and cooling schedules for individual rooms. Occupancy sensors can automatically turn off lights and adjust cooling when a room is empty."
+    },
+    "data-center-critical-power": {
+      "headline": "Data Center Power and Cooling",
+      "intro": "We design, install, and maintain power and cooling systems for server rooms and data centers. We also assess the reliability and energy efficiency of existing facilities."
+    },
+    "modern-workplace-collaboration": {
+      "headline": "Meeting Rooms and Business Phone Systems",
+      "intro": "We equip meeting rooms for video conferencing and set up a shared phone system for employees working in the office or remotely."
+    },
+    "custom-software-devops": {
+      "headline": "Custom Applications and Software Delivery",
+      "intro": "We develop web and mobile applications for processes your current software doesn’t support. We also help your developers automate software releases."
+    },
+    "media-monitoring-public-sentiment": {
+      "short": "Track media coverage of your organization and changes in public sentiment.",
+      "headline": "Media Coverage and Sentiment Analysis",
+      "intro": "Monitor mentions of your organization in online news, print, TV broadcasts, and social media. Receive alerts as a story gains attention and track how public sentiment changes over time."
+    }
+  },
+  "examples": [
+    [
+      "file",
+      "copier.webp",
+      "Duplicate Data Entry",
+      "Entering the same details across multiple systems can lead to errors. We extract and verify data from invoices, purchase orders, and delivery notes, then send it to your accounting or ERP system and flag discrepancies for review."
+    ],
+    [
+      "thermometer",
+      "server-rows.webp",
+      "Delays in Detecting Server Room Faults",
+      "A cooling failure or a switch to backup power can go unnoticed. Our monitoring systems track temperature, humidity, and power around the clock and alert your team when conditions change."
+    ],
+    [
+      "building",
+      "scada-chiller.webp",
+      "Energy Use in Unoccupied Rooms",
+      "Lighting and cooling can stay on long after people leave. We track energy use by floor and adjust schedules to match when rooms are occupied."
+    ],
+    [
+      "search",
+      "charts-laptop.webp",
+      "Emerging Issues in the Media",
+      "A story can spread across news outlets and social media before your team has time to respond. We track coverage and public sentiment, flag emerging issues, and prepare briefings for your communications team."
+    ],
+    [
+      "wrench",
+      "plant-pipes.webp",
+      "Breakdowns Between Service Visits",
+      "Pumps, motors, and chillers can develop faults between scheduled inspections. Sensors track vibration, temperature, and operating hours to help your team identify early signs of wear."
+    ],
+    [
+      "video",
+      "boardroom-tv.webp",
+      "Delays in Starting Hybrid Meetings",
+      "Different controls and incompatible equipment can delay video calls. We standardize cameras, microphones, and displays across meeting rooms so participants can join with one touch."
+    ]
+  ],
+  "process": [
+    [
+      "Assess",
+      "Current systems",
+      "We review your equipment and workflows with your team and agree on how to measure progress."
+    ],
+    [
+      "Design",
+      "Project plan",
+      "We outline how the new system will work with your existing equipment and define the project scope and timeline."
+    ],
+    [
+      "Pilot",
+      "Initial testing",
+      "We test the system at one site or on a single process. Your team reviews the results and decides whether to proceed."
+    ],
+    [
+      "Roll Out",
+      "Installation",
+      "We schedule installation and integration around your operations to minimize disruption."
+    ],
+    [
+      "Support",
+      "Handover",
+      "We train your staff and provide documentation. You can also choose a plan for ongoing support and maintenance."
+    ]
+  ]
+}

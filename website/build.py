@@ -117,6 +117,7 @@ def load_json(name):
 
 
 SOLUTIONS = load_json("solutions.json")
+HOME = load_json("home.json")
 JOBS = load_json("careers.json")
 
 # Photos live in assets/img/photos (Unsplash License / CC0 / public domain, no people; see CREDITS.md there).
@@ -125,10 +126,10 @@ SOLUTION_PHOTOS = {
     "ai-intelligent-automation": [("ai-letters.webp", "Blue 3D letters spelling AI"),
                                   ("ai-network.webp", "Abstract network of connected nodes"),
                                   ("analytics-laptop.webp", "Laptop showing an analytics dashboard")],
-    "iot-smart-monitoring": [("iot-sensors-kit.webp", "Microcontroller board and sensor modules"),
+    "iot-smart-monitoring": [("iot-sensor-board.webp", "Sensor module wired to a controller board"),
                              ("temp-sensor.webp", "Temperature and humidity sensor"),
                              ("pump-gauges.webp", "Pipework with pressure gauges")],
-    "smart-building-systems": [("ac-outdoor.webp", "Air-conditioning outdoor units serving a building"),
+    "smart-building-systems": [("hvac-units.webp", "Rooftop HVAC units outside a modern building"),
                                ("smart-devices.webp", "Smart building hub and connected devices"),
                                ("cabling.webp", "Structured network cabling in a rack")],
     "data-center-critical-power": [("server-aisle.webp", "Server racks in a data center aisle"),
@@ -140,9 +141,9 @@ SOLUTION_PHOTOS = {
     "custom-software-devops": [("app-design.webp", "Monitor showing mobile app designs"),
                                ("terminal.webp", "Command-line terminal on a screen"),
                                ("code-monitors.webp", "Monitors showing code on a desk")],
-    "it-procurement-asset-lifecycle": [("devices-desk.webp", "Laptop, tablet and smartphone on a desk"),
-                                       ("laptop-tablet.webp", "Laptop, tablet and phone on a wooden desk"),
-                                       ("copier.webp", "Control panel of an office copier")],
+    "media-monitoring-public-sentiment": [("line-chart.webp", "Line chart tracking a trend over time"),
+                                          ("laptop-chart.webp", "Laptop showing charts and reports"),
+                                          ("ai-network.webp", "Abstract network of connected nodes")],
 }
 
 
@@ -172,38 +173,46 @@ NAV = [
     ("careers", "Careers", "careers.html"),
 ]
 
-# Content from the draft ("How We Work"). The short label is a summary of each step's text.
-PROCESS = [
-    ("Discovery", "Project goals",
-     "We discuss the problem with your team, set specific goals, and agree on how to measure progress."),
-    ("Pilot", "Proof of concept",
-     "We test the proposed change at one site or on a single process. You review the results before deciding whether to expand."),
-    ("Rollout", "Installation",
-     "Once the pilot meets your goals, we schedule the rollout around your team’s work to minimize disruption."),
-    ("Handover", "Team training",
-     "Your team gets hands-on training and complete documentation so they can run the system independently."),
-    ("Support", "Ongoing reviews",
-     "We help resolve issues and regularly review how the system is performing against your goals."),
+# Shared stage names and order for About and the individual solutions.
+ABOUT_PROCESS = [
+    ("Assess", "Current systems",
+     "We review your equipment and software with the people who use them and identify the problem to solve."),
+    ("Design", "Project plan",
+     "We specify how the systems will connect, what needs to change, and when each stage can begin."),
+    ("Pilot", "Initial testing",
+     "We test one process or location and compare the results with your current performance."),
+    ("Roll Out", "Installation",
+     "We schedule installation around your operations and test the connections between new and existing systems."),
+    ("Support", "Handover",
+     "We train your staff and provide documentation. Ongoing maintenance and technical support are optional."),
 ]
 
 AUDIENCE_PHOTOS = ["noc-desk.webp", "plant-pipes.webp", "control-panel-temp.webp", "copier.webp", "meeting-tv-2.webp", "water-meter.webp"]
 
 AUDIENCE = [
-    ("layers", "Businesses with multiple sites", "See what’s happening at each location and manage all sites from one place."),
-    ("wrench", "Equipment maintenance teams", "Spot problems early to reduce downtime and maintenance costs."),
-    ("building", "Building owners and facility managers", "Control building systems from one dashboard and reduce energy costs."),
-    ("file", "Document processing teams", "Extract data from invoices and forms automatically to save time and reduce errors."),
-    ("trending", "Growing companies", "Give new teams the devices, software, and communication tools they need as you expand."),
-    ("leaf", "Businesses with sustainability goals", "Track energy and water use to see where you can reduce consumption."),
+    ("layers", "Operations teams", "Monitor equipment across multiple sites and identify which locations need attention."),
+    ("wrench", "Maintenance teams", "Use changes in temperature or vibration to investigate potential faults and schedule inspections."),
+    ("building", "Building owners and facility managers", "Adjust lighting and cooling schedules to match how people use each space."),
+    ("file", "Finance and administration teams", "Transfer data from invoices and forms into business applications and review flagged entries."),
+    ("trending", "Workplace IT teams", "Set up meeting rooms, phone systems, and collaboration tools for employees across locations."),
+    ("leaf", "Sustainability teams", "Compare energy and water use across buildings and track the impact of changes over time."),
 ]
 
 TICKER = ["Generative AI Assistants", "Intelligent Document Processing", "RPA", "LoRaWAN & NB-IoT",
           "Predictive Maintenance", "Building Management Systems", "Structured Cabling", "Critical Power & UPS",
           "Precision Cooling", "DCIM", "Hybrid Meeting Rooms", "Cloud PBX", "CI/CD & DevOps",
-          "Device-as-a-Service", "IT Asset Management", "AI Literacy Workshops"]
+          "AI Literacy Workshops"]
 
 
 # --------------------------------------------------------------------------- components
+
+def solution_summary(solution, page):
+    if page == "solutions":
+        return solution["summary"]
+    if page == "home":
+        return HOME["solutions"][solution["slug"]].get("short", solution["short"])
+    return solution["short"]
+
 
 def build_nav(active, root):
     items = []
@@ -211,7 +220,7 @@ def build_nav(active, root):
         if key == "solutions":
             links = "".join(
                 f'<li><a href="{root}solutions/{s["slug"]}.html"><span class="mega-icon">{icon(s["icon"])}</span>'
-                f'<span><strong>{esc(s["title"])}</strong><small>{esc(s["short"])}</small></span></a></li>'
+                f'<span><strong>{esc(s["title"])}</strong><small>{esc(solution_summary(s, active))}</small></span></a></li>'
                 for s in SOLUTIONS)
             cls = " is-active" if active == "solutions" else ""
             items.append(f'''<li class="has-dropdown{cls}">
@@ -331,7 +340,7 @@ def solution_cards(root):
             f'<a class="sol-card reveal" href="{root}solutions/{s["slug"]}.html">'
             f'<span class="sol-media">{sol_photo(root, s)}<span class="sol-icon">{icon(s["icon"])}</span></span>'
             f'<span class="sol-body"><span class="sol-num">{i + 1:02d}</span>'
-            f'<h3>{esc(s["title"])}</h3><p>{esc(s["short"])}</p>'
+            f'<h3>{esc(s["title"])}</h3><p>{esc(s["summary"])}</p>'
             f'<span class="sol-more">{len(s["offers"])} services {icon("arrow-up-right")}</span></span></a>')
     return '<div class="sol-grid">' + "".join(out) + "</div>"
 
@@ -343,11 +352,11 @@ def solution_options():
     return "".join(opts)
 
 
-def process_html():
+def process_html(stages=ABOUT_PROCESS):
     steps = "".join(
         f'''<li class="tl-step reveal"><span class="tl-dot" aria-hidden="true">{i + 1:02d}</span>
 <p class="tl-meta">{esc(meta)}</p><h3>{esc(title)}</h3><p>{esc(text)}</p></li>'''
-        for i, (title, meta, text) in enumerate(PROCESS))
+        for i, (title, meta, text) in enumerate(stages))
     return f'<ol class="timeline">{steps}</ol>'
 
 
@@ -364,6 +373,14 @@ def next_steps():
   <li><span class="ns-icon">{icon("mail")}</span><div><strong>Initial response</strong><span>Our solutions team will reply within one business day.</span></div></li>
   <li><span class="ns-icon">{icon("compass")}</span><div><strong>Free discovery session</strong><span>We’ll discuss your current setup and agree on what the project should achieve.</span></div></li>
   <li><span class="ns-icon">{icon("calendar")}</span><div><strong>Project outline</strong><span>You’ll receive an outline of the work, how long it could take, and what it could cost.</span></div></li>
+</ol>'''
+
+
+def consultation_steps():
+    return f'''<ol class="next-steps">
+  <li><span class="ns-icon">{icon("mail")}</span><div><strong>Initial response</strong><span>Our team reviews your request and follows up with any questions.</span></div></li>
+  <li><span class="ns-icon">{icon("compass")}</span><div><strong>Consultation</strong><span>We discuss your goals, current systems, and technical requirements.</span></div></li>
+  <li><span class="ns-icon">{icon("calendar")}</span><div><strong>Project outline</strong><span>We recommend an approach and outline the scope of work and expected timeline.</span></div></li>
 </ol>'''
 
 
@@ -399,16 +416,18 @@ def jobs_html(root):
     return f'<div id="job-list">{"".join(out)}</div>'
 
 
-def cta(root):
+def cta(root, solution=None):
+    query = f'?solution={esc(solution["slug"])}' if solution else ""
+    prompt = solution["consultation"] if solution else "Tell us about your current systems and what you want to improve."
     return f'''<section class="section section--tight"><div class="container">
   <div class="cta reveal">
     <div class="cta-copy">
-      <p class="eyebrow eyebrow--light">Next step</p>
-      <h2>Planning a Project?</h2>
-      <p>Tell us what you’re trying to do. In a free discovery session, we’ll recommend a starting point and estimate how long the work could take and what it would cost.</p>
-      <div class="btn-row"><a class="btn btn--primary btn--lg" href="{root}contact.html">Request a Free Discovery Session {icon("arrow")}</a></div>
+      <p class="eyebrow eyebrow--light">Project planning</p>
+      <h2>Your First Consultation</h2>
+      <p>{esc(prompt)}</p>
+      <div class="btn-row"><a class="btn btn--primary btn--lg" href="{root}contact.html{query}#faq">Read the FAQ {icon("arrow")}</a></div>
     </div>
-    <div class="cta-steps">{next_steps()}</div>
+    <div class="cta-steps">{consultation_steps()}</div>
   </div>
 </div></section>'''
 
@@ -421,18 +440,14 @@ def h_solutions(root):
     out = []
     for i, s in enumerate(SOLUTIONS, 1):
         name, alt = SOLUTION_PHOTOS[s["slug"]][0]
-        offers = "".join(f"<li>{icon('check')}<span>{esc(o[0])}</span></li>" for o in s["offers"])
-        outcomes = "".join(f"<li>{esc(o)}</li>" for o in s["outcomes"])
-        is_open = " open" if i == 1 else ""
+        copy = HOME["solutions"][s["slug"]]
         out.append(
-            f'<details class="h-sol" name="h-sol"{is_open}>'
+            f'<details class="h-sol" name="h-sol">'
             f'<summary><span class="h-sol-num">{i:02d}</span>{h_sol_icon(root, s)}'
-            f'<h3>{esc(s["title"])}</h3><span class="h-sol-short">{esc(s["short"])}</span>'
+            f'<h3>{esc(s["title"])}</h3><span class="h-sol-short">{esc(solution_summary(s, "home"))}</span>'
             f'<span class="h-sol-toggle" aria-hidden="true">{icon("plus")}</span></summary>'
             f'<div class="h-sol-body"><figure class="h-sol-photo">{photo(root, name, alt)}</figure>'
-            f'<div class="h-sol-copy"><h4>{esc(s["headline"])}</h4><p>{esc(s["intro"])}</p>'
-            f'<div class="h-sol-cols"><div><p class="h-label">What we offer</p><ul class="h-checks">{offers}</ul></div>'
-            f'<div><p class="h-label">{esc(s["outcomesTitle"])}</p><ul class="h-outcomes">{outcomes}</ul></div></div>'
+            f'<div class="h-sol-copy"><h4>{esc(copy["headline"])}</h4><p>{esc(copy["intro"])}</p>'
             f'<a class="btn btn--primary" href="{root}solutions/{s["slug"]}.html">Explore {esc(s["title"])} {icon("arrow")}</a>'
             f'</div></div></details>')
     return f'<div class="h-sols">{"".join(out)}</div>'
@@ -440,21 +455,16 @@ def h_process():
     steps = "".join(
         f'<li class="reveal"><span class="h-step-num">{i:02d}</span><p class="h-step-meta">{esc(meta)}</p>'
         f'<h3>{esc(title)}</h3><p>{esc(text)}</p></li>'
-        for i, (title, meta, text) in enumerate(PROCESS, 1))
+        for i, (title, meta, text) in enumerate(HOME["process"], 1))
     return f'<ol class="h-steps">{steps}</ol>'
-def h_audience(root):
+def h_examples(root):
     rows = "".join(
-        f'<li class="reveal"><figure>{photo(root, AUDIENCE_PHOTOS[i], "")}</figure>'
-        f'<div class="h-aud-text"><span class="h-aud-icon">{icon(ic)}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>'
-        for i, (ic, t, d) in enumerate(AUDIENCE))
+        f'<li class="reveal"><figure>{photo(root, image, "")}</figure>'
+        f'<div class="h-aud-text"><span class="h-aud-icon">{icon(ic)}</span><h3>{esc(title)}</h3><p>{esc(text)}</p></div></li>'
+        for ic, image, title, text in HOME["examples"])
     return f'<ul class="h-aud">{rows}</ul>'
-def h_cta(root):
-    return (f'<section class="h-cta"><div class="container h-cta-grid"><div class="h-cta-copy">'
-            f'<p class="h-kicker h-kicker--light">Next step</p>'
-            f'<h2>Planning a Project?</h2>'
-            f'<p>Tell us what you’re trying to do. In a free discovery session, we’ll recommend a starting point and estimate how long the work could take and what it would cost.</p>'
-            f'<a class="btn btn--primary btn--lg" href="{root}contact.html">Request a Free Discovery Session {icon("arrow")}</a>'
-            f'</div><div class="h-cta-steps">{next_steps()}</div></div></section>')
+
+
 def render(text, root):
     reps = {
         "{{SOLUTION_EXPLORER}}": lambda: solution_explorer(root),
@@ -465,15 +475,16 @@ def render(text, root):
         "{{HERO_SOLUTIONS}}": lambda: hero_solutions(root),
         "{{TICKER}}": ticker,
         "{{PROCESS}}": process_html,
+        "{{ABOUT_PROCESS}}": process_html,
         "{{AUDIENCE}}": audience_html,
         "{{NEXT_STEPS}}": next_steps,
+        "{{CONSULTATION_STEPS}}": consultation_steps,
         "{{JOB_FILTERS}}": job_filters,
         "{{JOBS}}": lambda: jobs_html(root),
         "{{CTA}}": lambda: cta(root),
         "{{H_SOLUTIONS}}": lambda: h_solutions(root),
         "{{H_PROCESS}}": h_process,
-        "{{H_AUDIENCE}}": lambda: h_audience(root),
-        "{{H_CTA}}": lambda: h_cta(root),
+        "{{H_EXAMPLES}}": lambda: h_examples(root),
     }
     for k, fn in reps.items():
         if k in text:
@@ -516,9 +527,13 @@ def title_case_headings(html_text):
             parts[pi] = " ".join(ws)
         return f"<{m.group(1)}{''.join(parts)}</{m.group(3)}>"
     return re.sub(r"<(h[1-4][^>]*>)([\s\S]*?)</(h[1-4])>", fix, html_text)
-def layout(title, description, nav, body, root):
+def layout(title, description, nav, body, root, solution_slug=None):
     header = (SRC / "partials" / "header.html").read_text(encoding="utf-8")
     footer = (SRC / "partials" / "footer.html").read_text(encoding="utf-8")
+    footer_cta = "" if nav == "home" else (SRC / "partials" / "footer-cta.html").read_text(encoding="utf-8")
+    footer = footer.replace("{{FOOTER_CTA}}\n", footer_cta)
+    footer = footer.replace("{{CONSULTATION_LABEL}}", "Request a Consultation" if nav in ("about", "solutions") else "Book a Consultation")
+    footer = footer.replace("{{SOLUTION_QUERY}}", f"?solution={esc(solution_slug)}" if solution_slug else "")
     footer_solutions = "".join(
         f'<li><a href="{root}solutions/{s["slug"]}.html">{esc(s["title"])}</a></li>' for s in SOLUTIONS)
     header = header.replace("{{NAV}}", build_nav(nav, root))
@@ -584,6 +599,11 @@ def solution_page(s, root):
       <h2 id="outcomes-h">{"What You Can Expect" if s["outcomesTitle"] == "Typical Outcomes" else "Ways to Work Together"}</h2>
       <ul class="outcome-grid">{tiles}</ul>
     </section>'''
+    facts = "".join(
+        f'<div class="glance-row"><span>{esc(label)}</span><strong>{esc(value)}</strong></div>'
+        for label, value in s["facts"])
+    stages = [(title, "Implementation" if title == "Roll Out" else label, s["stages"][title])
+              for title, label, _ in ABOUT_PROCESS]
     glance_outcomes = "".join(f"<li>{esc(o)}</li>" for o in s["outcomes"][:3])
     glance_extra = (f'<div class="glance-row glance-row--list"><span>{esc(s["outcomesTitle"])}</span><ul>{glance_outcomes}</ul></div>'
                     if glance_outcomes else "")
@@ -597,7 +617,7 @@ def solution_page(s, root):
       <h1>{esc(s["headline"])}</h1>
       <p class="lead">{esc(s["intro"])}</p>
       <div class="btn-row">
-        <a class="btn btn--primary btn--lg" href="{root}contact.html?solution={s["slug"]}">Talk to Our Team {icon("arrow")}</a>
+        <a class="btn btn--primary btn--lg" href="{root}contact.html?solution={s["slug"]}">Request a Consultation {icon("arrow")}</a>
         <a class="btn btn--ghost btn--lg" href="#offer">Explore Services</a>
       </div>
     </div>
@@ -606,8 +626,7 @@ def solution_page(s, root):
     <aside class="glance" aria-label="At a glance">
       <p class="glance-title">At a glance</p>
       <div class="glance-row"><span>Services</span><strong>{len(s["offers"])}</strong></div>
-      <div class="glance-row"><span>Typical start</span><strong>Short pilot</strong></div>
-      <div class="glance-row"><span>Existing systems</span><strong>Reused where possible</strong></div>
+      {facts}
       {glance_extra}
     </aside>
     </div>
@@ -634,7 +653,7 @@ def solution_page(s, root):
       <section class="sol-block" aria-labelledby="deliver-h">
         <p class="eyebrow">How we work</p>
         <h2 id="deliver-h">Project Stages</h2>
-        {process_html()}
+        {process_html(stages)}
       </section>
       <nav class="pager" aria-label="More solutions">
         <a href="{root}solutions/{prev_s["slug"]}.html" rel="prev">{icon("arrow-left")}<span><small>Previous</small>{esc(prev_s["title"])}</span></a>
@@ -643,7 +662,7 @@ def solution_page(s, root):
     </div>
   </div>
 </section>
-{cta(root)}'''
+{cta(root, s)}'''
 
 
 def main():
@@ -663,7 +682,7 @@ def main():
 
     (DIST / "solutions").mkdir()
     for s in SOLUTIONS:
-        out = keep_hyphenated_words(title_case_headings(layout(s["title"], s["intro"], "solutions", solution_page(s, "../"), "../"))).replace("__ROOT__", "../")
+        out = keep_hyphenated_words(title_case_headings(layout(s["title"], s["intro"], "solutions", solution_page(s, "../"), "../", solution_slug=s["slug"]))).replace("__ROOT__", "../")
         (DIST / "solutions" / f'{s["slug"]}.html').write_text(out, encoding="utf-8")
         count += 1
 

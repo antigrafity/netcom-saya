@@ -5,36 +5,55 @@
     "icon": "bot",
     "short": "Automate data entry and find answers in your company’s documents.",
     "headline": "AI Assistants and Document Processing",
-    "intro": "We help you automate data entry and document processing securely. AI assistants can answer routine questions from employees and customers around the clock.",
+    "intro": "AI assistants answer questions using your company’s documents. We also automate data entry and flag documents that need review.",
     "offers": [
       [
-        "Internal AI Assistant",
-        "A generative AI assistant answers staff questions using your policies, standard operating procedures (SOPs), product manuals, and technical guides. Your data stays in an environment you control."
+        "Internal AI Assistants",
+        "Staff can ask questions about procedures, products, or company policies. The assistant draws on your approved documents in an environment you control."
       ],
       [
         "Customer Service Chatbots",
-        "Answer customer questions on your website, on WhatsApp, and in your apps. A customer service agent can take over the conversation when needed."
+        "Chatbots handle routine inquiries on your website, in your apps, and on WhatsApp. A customer service agent can take over when a question needs personal attention."
       ],
       [
-        "Intelligent Document Processing",
-        "Extract details from invoices, purchase orders, delivery notes, and forms, then send the data directly to your business systems."
+        "Document Processing",
+        "Extract supplier names, dates, and totals from invoices, purchase orders, delivery notes, and forms. Send the data to your business software for review or processing."
       ],
       [
         "Robotic Process Automation (RPA)",
-        "Use software bots to enter data, reconcile records, and generate reports across applications."
+        "Software bots enter data, compare records across applications, and generate routine reports."
       ],
       [
         "AI Readiness Assessment",
-        "We review your processes and data to identify where AI is likely to be most useful and which projects to tackle first."
+        "We review your data and recurring tasks to identify where AI could reduce manual work and how to measure the results."
       ]
     ],
     "outcomesTitle": "Typical Outcomes",
     "outcomes": [
       "Faster document processing",
-      "Fewer data entry errors",
-      "Round-the-clock customer support",
-      "Faster answers to internal questions"
-    ]
+      "Fewer manual entry errors",
+      "Automated replies to routine inquiries at any hour",
+      "Quicker access to internal policies and procedures"
+    ],
+    "summary": "Use AI to answer routine questions and extract data from invoices, orders, and forms.",
+    "facts": [
+      [
+        "Information sources",
+        "Policies and manuals"
+      ],
+      [
+        "Document types",
+        "Invoices, orders, and forms"
+      ]
+    ],
+    "stages": {
+      "Assess": "We review how staff handle documents and answer recurring questions. Together, we choose a task and agree on how to measure accuracy and processing time.",
+      "Design": "We identify which sources the system can use, where the data should go, and when a staff member needs to review the result.",
+      "Pilot": "For an invoice pilot, we compare the details extracted from sample invoices with the original documents. Your team reviews any errors before deciding whether to expand.",
+      "Roll Out": "We connect the approved workflow to your business applications and introduce it to the teams that will use it.",
+      "Support": "We train staff to check results and handle exceptions. We provide documentation and offer ongoing support as an option."
+    },
+    "consultation": "Tell us which documents take the longest to process or which questions your staff and customers ask most often."
   },
   {
     "slug": "iot-smart-monitoring",
@@ -42,85 +61,123 @@
     "icon": "activity",
     "short": "Track equipment, energy use, and site conditions in real time to catch problems early.",
     "headline": "Real-Time Equipment Monitoring",
-    "intro": "Sensors track equipment performance, energy use, and conditions such as temperature and humidity. Your team can spot changes early and schedule maintenance before equipment fails.",
+    "intro": "Track temperature, vibration, and energy use across sites. When a reading falls outside the limits you set, an alert tells your team where to investigate.",
     "offers": [
       [
-        "Sensor Deployment",
-        "We install sensors to track temperature, humidity, vibration, and air quality, as well as energy and water use."
+        "Sensor Installation",
+        "We install sensors to measure temperature, humidity, vibration, and air quality. We also monitor energy and water use."
       ],
       [
         "IoT Connectivity",
-        "We choose the right connection for each site, whether that’s Wi-Fi, LoRaWAN, NB-IoT, or another cellular network."
+        "We assess coverage at each site and select a connection for your sensors, such as Wi-Fi, LoRaWAN, NB-IoT, or another cellular network."
       ],
       [
-        "Equipment Integration & Retrofit",
-        "Connect the machines and controllers you already use to a monitoring platform without replacing them."
+        "Equipment Integration",
+        "We check which machines and controllers can connect to the monitoring platform and retrofit compatible equipment where needed."
       ],
       [
         "Predictive Maintenance",
-        "Identify early signs of equipment failure and schedule maintenance before a breakdown."
+        "Maintenance teams can use vibration and temperature trends alongside operating hours to spot signs of wear and schedule inspections."
       ],
       [
-        "Energy & Utility Monitoring",
-        "Compare electricity, water, and fuel use by site, floor, or machine to find opportunities to save."
+        "Energy and Utility Monitoring",
+        "Compare electricity, fuel, and water use across sites, floors, or machines to identify unusual consumption."
       ],
       [
         "Cold Chain Monitoring",
-        "Track cold storage temperatures around the clock and receive an alert as soon as they go out of range."
+        "Track cold storage temperatures around the clock and receive an alert when a reading falls outside the required range."
       ],
       [
-        "Monitoring Dashboards & Alerts",
-        "View all your sites on one dashboard and receive alerts by email, through an app, or on WhatsApp."
+        "Dashboards and Alerts",
+        "View equipment status across all sites and choose which alerts to receive by email, through an app, or on WhatsApp."
       ]
     ],
     "outcomesTitle": "Typical Outcomes",
     "outcomes": [
+      "Earlier warning of equipment faults",
       "Less unplanned downtime",
-      "Lower energy costs",
-      "Better compliance with quality standards",
-      "Maintenance plans based on equipment data"
-    ]
+      "Better visibility into energy and water use",
+      "Maintenance schedules based on equipment condition"
+    ],
+    "summary": "Monitor equipment across sites and receive alerts when readings fall outside the limits you set.",
+    "facts": [
+      [
+        "Measurements",
+        "Temperature and vibration"
+      ],
+      [
+        "Alerts",
+        "Email, app, or WhatsApp"
+      ]
+    ],
+    "stages": {
+      "Assess": "We identify the equipment to monitor, the readings your team needs, and the network coverage at each site.",
+      "Design": "We select sensors and connections, define alert thresholds, and agree on who should receive each alert.",
+      "Pilot": "We start with one machine or site. Your team checks readings against existing records and verifies that alerts reach the right people.",
+      "Roll Out": "After you approve the pilot, we install the remaining sensors and connect each site to the dashboard.",
+      "Support": "We show staff how to read trends and adjust alerts. We provide documentation and offer optional maintenance and technical support."
+    },
+    "consultation": "Tell us which machines or sites you need to monitor, what you measure today, and which changes should trigger an alert."
   },
   {
     "slug": "smart-building-systems",
     "title": "Smart Building Systems",
     "icon": "building",
     "short": "Control lighting and cooling to reduce energy use and keep occupants comfortable.",
-    "headline": "Centralized Building Controls",
-    "intro": "Manage heating, cooling, and lighting from one platform. Automatic adjustments based on room occupancy help reduce energy costs while keeping people comfortable.",
+    "headline": "Lighting, Cooling, and Building Controls",
+    "intro": "Control lighting and cooling from one platform. Schedules and occupancy sensors help reduce energy use when rooms are empty.",
     "offers": [
       [
         "Building Management Systems (BMS)",
-        "Control heating, ventilation, air conditioning (HVAC), lighting, pumps, and other equipment from one place."
+        "We connect heating, ventilation, air conditioning (HVAC), lighting, and pumps to a central platform so your facilities team can monitor and adjust them together."
       ],
       [
-        "Smart Lighting & Climate Control",
-        "Adjust lighting and temperature automatically based on schedules and room occupancy to save energy while keeping people comfortable."
+        "Lighting and Climate Control",
+        "Set schedules for each area and use occupancy sensors to adjust lighting and cooling as people enter or leave."
       ],
       [
         "Structured Cabling",
-        "We install certified copper and fiber cabling to meet current needs and allow for future growth."
+        "We install certified copper and fiber cabling to connect equipment throughout the building and accommodate future expansion."
       ],
       [
-        "Fire Alarm & Public Address Systems",
-        "Integrate reliable fire alarms and public address systems with your building’s other systems."
+        "Fire Alarms and Public Address Systems",
+        "We integrate fire alarms and public address systems with compatible building controls."
       ],
       [
-        "Meeting Room & Space Booking",
-        "Employees can reserve rooms, and facilities teams can use occupancy data to see which spaces are in demand."
+        "Room and Workspace Booking",
+        "Employees can reserve meeting rooms and workspaces. Facilities teams can use occupancy data to identify the spaces in highest demand."
       ],
       [
-        "Integrated Facility Dashboard",
-        "Track energy use, equipment status, and maintenance across your building on one dashboard."
+        "Facilities Dashboard",
+        "View energy use, equipment status, and maintenance activity across the building on one dashboard."
       ]
     ],
     "outcomesTitle": "Typical Outcomes",
     "outcomes": [
-      "Lower energy use",
-      "Greater comfort for occupants",
-      "Simpler facility management",
-      "Support for green building goals"
-    ]
+      "Less energy use in vacant rooms",
+      "More consistent room temperatures",
+      "Central control of building systems",
+      "Better data for tracking energy efficiency goals"
+    ],
+    "summary": "Manage lighting, cooling, and other building systems from one place and adjust settings to match room use.",
+    "facts": [
+      [
+        "Controls",
+        "Lighting, HVAC, and pumps"
+      ],
+      [
+        "Automation",
+        "Schedules and occupancy"
+      ]
+    ],
+    "stages": {
+      "Assess": "We review your building controls, occupancy patterns, and energy use with the facilities team.",
+      "Design": "We map the equipment in each area and agree on operating schedules, temperature settings, and occupancy rules.",
+      "Pilot": "We test the proposed settings in one area. Your team reviews energy use and room conditions before approving a wider rollout.",
+      "Roll Out": "We connect the remaining areas in stages and check that each control responds as expected.",
+      "Support": "We train facilities staff to adjust schedules and review equipment status. Documentation is included, with ongoing maintenance available separately."
+    },
+    "consultation": "Tell us about your buildings, the controls you already use, and which tasks your facilities team would like to automate."
   },
   {
     "slug": "data-center-critical-power",
@@ -128,39 +185,58 @@
     "icon": "server",
     "short": "Protect servers from power interruptions and overheating.",
     "headline": "Data Center Power and Cooling",
-    "intro": "We design, build, and maintain server rooms and data centers. Our work covers backup power, cooling, fire protection, and environmental monitoring.",
+    "intro": "We design, build, and maintain server rooms and data centers with backup power, precision cooling, fire protection, and environmental monitoring.",
     "offers": [
       [
-        "Server Rooms & Micro Data Centers",
-        "We design and build facilities ranging from a single server rack to a modular data center."
+        "Server Rooms and Micro Data Centers",
+        "We design and build facilities ranging from a single rack in a server room to a modular data center."
       ],
       [
-        "Critical Power",
-        "We install uninterruptible power supplies (UPS), power distribution units, and automatic transfer switches. We also connect backup generators to your power system."
+        "Critical Power Systems",
+        "We install uninterruptible power supplies (UPS), power distribution units, and automatic transfer switches. We also integrate backup generators into your power system."
       ],
       [
         "Precision Cooling",
-        "We design efficient cooling systems and use hot or cold aisle containment to separate warm and cool air."
+        "We design cooling systems around the layout and heat output of your racks. Hot or cold aisle containment keeps warm exhaust air separate from cool intake air."
       ],
       [
-        "Fire Suppression & Environmental Protection",
-        "We protect your equipment with clean-agent fire suppression, raised floors, and proper electrical grounding."
+        "Fire Suppression and Equipment Protection",
+        "We install clean-agent fire suppression systems, raised floors, and electrical grounding to protect equipment."
       ],
       [
         "Data Center Infrastructure Management (DCIM)",
-        "Monitor power use, temperature, and available rack capacity in real time."
+        "Your team can monitor power consumption, temperature, and available rack capacity in real time."
       ],
       [
-        "Facility Health Check & Efficiency Audit",
-        "We assess your facility’s reliability and operational risks. We also measure energy efficiency using power usage effectiveness (PUE)."
+        "Facility Assessment and Energy Audit",
+        "We assess reliability, identify operational risks, and measure energy efficiency using power usage effectiveness (PUE)."
       ]
     ],
     "outcomesTitle": "Typical Outcomes",
     "outcomes": [
-      "Higher uptime",
-      "Lower power and cooling costs",
-      "Better capacity planning"
-    ]
+      "Fewer interruptions to server operations",
+      "More efficient use of power and cooling",
+      "Clearer estimates of available rack capacity"
+    ],
+    "summary": "Plan backup power, cooling, and environmental monitoring for server rooms and data centers.",
+    "facts": [
+      [
+        "Facilities",
+        "Server rooms and data centers"
+      ],
+      [
+        "Monitoring",
+        "Power, temperature, rack capacity"
+      ]
+    ],
+    "stages": {
+      "Assess": "We review the facility layout, current power demand, cooling capacity, and plans for additional equipment.",
+      "Design": "We specify the power, cooling, protection, and monitoring systems needed for the proposed layout.",
+      "Pilot": "Where feasible, we test the design in one area and review the results with your facilities team before a wider rollout.",
+      "Roll Out": "We coordinate installation with your operations team and verify that the new systems work together.",
+      "Support": "We provide handover documentation and train staff to monitor the facility. Ongoing technical support and maintenance are optional."
+    },
+    "consultation": "Tell us about your facility, the equipment it houses, and any planned expansion. We’ll review your power, cooling, and monitoring requirements."
   },
   {
     "slug": "modern-workplace-collaboration",
@@ -168,115 +244,172 @@
     "icon": "video",
     "short": "Set up hybrid meeting rooms and manage calls and messages across locations.",
     "headline": "Meeting Rooms and Business Phone Systems",
-    "intro": "We equip meeting rooms for video calls and set up phone and messaging systems for office staff, remote teams, and customer service agents.",
+    "intro": "We equip meeting rooms for video calls and connect office staff, remote employees, and customer service teams through a shared phone system.",
     "offers": [
       [
         "Hybrid Meeting Rooms",
-        "We equip rooms with cameras, audio systems, and interactive displays so teams can join Microsoft Teams, Zoom, or Google Meet calls with one touch."
+        "We install cameras, microphones, speakers, and interactive displays so participants can join Microsoft Teams, Zoom, or Google Meet calls with one touch."
       ],
       [
-        "Auditorium & Training Room Systems",
-        "We equip auditoriums and training rooms with professional audiovisual systems for presentations, town halls, and events."
+        "Auditoriums and Training Rooms",
+        "We equip large rooms with audio and video systems for presentations, training sessions, and company events."
       ],
       [
-        "IP Telephony & Cloud PBX",
-        "Use one business phone system across your offices and mobile devices."
+        "IP Telephony and Cloud PBX",
+        "Employees can make and receive business calls on office phones and mobile devices through a shared phone system."
       ],
       [
         "Omnichannel Contact Center",
-        "Manage customer conversations by phone, WhatsApp, email, and social media in one place."
+        "Customer service agents can manage phone calls, WhatsApp messages, email, and social media conversations in one place."
       ],
       [
         "Digital Signage",
-        "Manage screens centrally for staff announcements, reception areas, and showrooms."
+        "Update announcements and presentations on screens in offices, reception areas, and showrooms from a central dashboard."
       ]
     ],
     "outcomesTitle": "Typical Outcomes",
     "outcomes": [
-      "Clearer audio and video in meetings",
-      "Faster responses to customers",
-      "Easier management of calls and messages"
-    ]
+      "Clearer audio and video for remote participants",
+      "More consistent meeting room controls",
+      "Faster responses to customer inquiries"
+    ],
+    "summary": "Equip meeting rooms for hybrid teams and manage business calls and messages across locations.",
+    "facts": [
+      [
+        "Meeting platforms",
+        "Teams, Zoom, Google Meet"
+      ],
+      [
+        "Phone systems",
+        "IP phones and cloud PBX"
+      ]
+    ],
+    "stages": {
+      "Assess": "We review your room layouts, meeting platforms, and phone systems with the people who use them.",
+      "Design": "We select audio and video equipment for each room and plan how calls and messages will reach staff.",
+      "Pilot": "We equip one room or team first. Local and remote participants test call quality and meeting controls before you decide whether to expand.",
+      "Roll Out": "We configure the remaining rooms and devices, then check that staff can join meetings and receive calls across locations.",
+      "Support": "We train employees and IT staff and provide setup guides. Ongoing technical support is available separately."
+    },
+    "consultation": "Tell us about your meeting spaces, the platforms your teams use, and any issues with sound, video, or call handling."
   },
   {
     "slug": "custom-software-devops",
     "title": "Custom Software & DevOps",
     "icon": "code",
     "short": "Develop custom applications and automate software releases.",
-    "headline": "Custom Web and Mobile Applications",
-    "intro": "We build applications for tasks that standard software doesn’t handle well. We also help developers automate software delivery so they can release updates faster and more reliably.",
+    "headline": "Custom Applications and Software Delivery",
+    "intro": "We build web and mobile applications, connect them to your existing systems, and help your developers automate testing and releases.",
     "offers": [
       [
-        "Web & Mobile Application Development",
-        "We build custom applications for the web, Android, and iOS."
+        "Web and Mobile Development",
+        "We build web applications and mobile apps for Android and iOS."
       ],
       [
-        "Customer & Partner Portals",
-        "We build self-service portals where customers and suppliers can access information and request services directly."
+        "Customer and Partner Portals",
+        "Customers and suppliers can access information and submit service requests directly through a portal."
       ],
       [
         "Field Service Applications",
-        "We build mobile apps that field teams can use even without an internet connection."
+        "We build mobile apps that field teams can use at sites with limited or no internet access."
       ],
       [
-        "API & System Integration",
-        "Use APIs to connect existing systems with newer applications so they can share data."
+        "API and System Integration",
+        "We connect new applications to existing systems through APIs so teams can share data without entering it twice."
       ],
       [
-        "DevOps & Cloud-Native Tools",
-        "We set up CI/CD pipelines, package applications in containers, and manage infrastructure as code."
+        "DevOps and Cloud Infrastructure",
+        "We automate builds, tests, and deployments with continuous integration and delivery (CI/CD) pipelines. We also package applications in containers and manage infrastructure as code."
       ],
       [
         "Application Modernization",
-        "We update legacy applications in stages so your business can continue operating without disruption."
+        "We update older applications in stages to limit interruptions to daily operations."
       ],
       [
-        "UI/UX Design",
-        "We study how people use your software and design screens that make common tasks easier to complete."
+        "User Interface and Experience Design",
+        "We observe how people complete common tasks and design screens that make those tasks easier."
       ]
     ],
     "outcomesTitle": "Engagement Models",
     "outcomes": [
-      "Projects with a fixed scope",
+      "Projects with a defined scope",
       "Dedicated development teams",
-      "Sprint-based retainers"
-    ]
+      "Ongoing development in scheduled sprints"
+    ],
+    "summary": "Build web and mobile applications, connect existing systems, and automate software releases.",
+    "facts": [
+      [
+        "Platforms",
+        "Web, Android, and iOS"
+      ],
+      [
+        "Integration",
+        "APIs and existing applications"
+      ]
+    ],
+    "stages": {
+      "Assess": "We review how users complete a task, which applications they rely on, and where they still need manual workarounds.",
+      "Design": "We map the user workflow, define how the application will exchange data, and agree on the first release.",
+      "Pilot": "A small group of users tests a working version. We review their feedback with you before planning the wider release.",
+      "Roll Out": "We connect the application to your existing systems and deploy it in stages using the agreed release process.",
+      "Support": "We provide user training and technical documentation. Ongoing maintenance and further development are available separately."
+    },
+    "consultation": "Tell us who will use the application, what they need to do, and which systems the application should connect to."
   },
   {
-    "slug": "it-procurement-asset-lifecycle",
-    "title": "IT Procurement & Asset Lifecycle",
-    "icon": "laptop",
-    "short": "Work with one partner to source, deploy, track, and retire your IT devices.",
-    "headline": "IT Procurement and Asset Management",
-    "intro": "We help you manage hundreds of devices across multiple sites, from purchasing and setup to inventory tracking and secure disposal.",
+    "slug": "media-monitoring-public-sentiment",
+    "title": "Media Monitoring & Public Sentiment",
+    "icon": "search",
+    "short": "Track what the media and the public say about your organization, as it happens.",
+    "headline": "Media Coverage and Sentiment Analysis",
+    "intro": "Track mentions of your organization across news sites, print, TV, and social media. See which stories are gaining attention and how sentiment changes over time.",
     "offers": [
       [
-        "IT Procurement",
-        "We source laptops, desktops, networking equipment, peripherals, and software licenses from trusted brands."
+        "Media Collection",
+        "Our platform brings news articles, print coverage, TV broadcasts, and social media posts into a single searchable collection."
       ],
       [
-        "Device-as-a-Service",
-        "Rent devices for a monthly fee and replace them on a set schedule without a large upfront investment."
+        "Real-Time Monitoring",
+        "Track coverage of an organization, person, event, case, or policy around the clock. Receive alerts when mentions of a topic increase."
       ],
       [
-        "Staging & Deployment",
-        "We configure and label each device before delivery so it’s ready to use when it arrives."
+        "Issue and Influencer Analysis",
+        "See which stories attract the most coverage and who shapes the discussion. Compare your organization’s share of coverage with others in your field."
       ],
       [
-        "IT Asset Management",
-        "Track each device’s location, assigned user, and warranty status from deployment through retirement."
+        "Sentiment Analysis",
+        "Review positive, neutral, and negative coverage by topic. Our analysis connects related issues and suggests how your team could respond."
       ],
       [
-        "Secure Data Wiping & Certified Disposal",
-        "We arrange secure data wiping, certified data destruction, and environmentally responsible equipment disposal."
+        "Audience Insights",
+        "Where audience data is available, compare participation by age group, gender, location, activity, and influence."
       ]
     ],
     "outcomesTitle": "Typical Outcomes",
     "outcomes": [
-      "Faster onboarding for new employees",
-      "More predictable IT spending",
-      "A complete inventory of your IT assets",
-      "Responsible disposal of retired devices"
-    ]
+      "Earlier notice of emerging issues",
+      "Faster access to relevant coverage",
+      "A clearer view of sentiment by topic",
+      "Reports for leadership briefings"
+    ],
+    "summary": "Track media coverage of your organization and changes in public sentiment.",
+    "facts": [
+      [
+        "Sources",
+        "News, print, TV, and social media"
+      ],
+      [
+        "Reports",
+        "Trends and sentiment"
+      ]
+    ],
+    "stages": {
+      "Assess": "We ask your communications team which topics and sources matter most and how they use coverage reports.",
+      "Design": "We agree on search terms, alert criteria, and the information to include in each briefing.",
+      "Pilot": "We monitor a sample topic and review the coverage with your team. Together, we refine the search terms and check whether alerts are relevant.",
+      "Roll Out": "Once you approve the results, we expand monitoring to the agreed topics and set up alerts and reports for the relevant teams.",
+      "Support": "We train your team to review coverage and interpret sentiment reports. We provide documentation and offer ongoing support as an option."
+    },
+    "consultation": "Tell us which topics and sources you follow, who should receive alerts, and what to include in leadership briefings."
   }
 ]

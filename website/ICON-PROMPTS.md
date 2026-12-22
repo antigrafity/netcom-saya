@@ -30,7 +30,7 @@ All 23 illustrative icons were generated separately with the built-in ImageGen t
 | `server.png` | Data Center Facilities & Critical Power | a server rack cabinet next to a UPS battery unit, red lightning symbol on the UPS |
 | `video.png` | Modern Workplace & Collaboration | a wall display with a conference camera on top and a small meeting table speaker, red camera light |
 | `code.png` | Custom Software & DevOps | a browser window showing code brackets made of shapes, with a circular deployment arrow loop beside it, red arrow head |
-| `laptop.png` | IT Procurement & Asset Lifecycle | a laptop sitting on a closed shipping box with an asset tag label, red tag |
+| `search.png` | Media Monitoring & Public Sentiment | a newspaper and a speech bubble under a magnifying glass, red sentiment bar |
 
 ## 2. Why Netcom (Home)
 

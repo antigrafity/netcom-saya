@@ -59,3 +59,7 @@ None of these photos show people. Each one is either under the Unsplash License
 | temp-sensor.webp | Wikimedia Commons (Ubahnverleih) | CC0 1.0 | https://commons.wikimedia.org/wiki/File:DHT22-Temperatur-Sensor.jpg |
 | terminal.webp | Unsplash | Unsplash License | https://images.unsplash.com/photo-1629654297299-c8506221ca97 |
 | water-meter.webp | StockSnap | CC0 1.0 | https://stocksnap.io/photo/hydro-meter-8836E979FD |
+| hvac-units.webp | Unsplash | Unsplash License | https://images.unsplash.com/photo-1776860153678-b204dccd0f65 |
+| iot-sensor-board.webp | Unsplash | Unsplash License | https://images.unsplash.com/photo-1638734254958-4a11c989e9bb |
+| open-office.webp | Unsplash | Unsplash License | https://images.unsplash.com/photo-1631193816258-28b44b21e78b |
+| pcb-blue.webp | Unsplash | Unsplash License | https://images.unsplash.com/photo-1557701197-2f99da0922dd |
